@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import { Cinzel, Cinzel_Decorative, Playfair_Display } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+
+const deco = Cinzel_Decorative({ subsets: ["latin"], weight: "700", variable: "--f-deco" });
+const cinzel = Cinzel({ subsets: ["latin"], weight: "600", variable: "--f-cinzel" });
+const play = Playfair_Display({ subsets: ["latin"], weight: ["400", "600"], variable: "--f-body" });
+
+export const metadata: Metadata = {
+  title: "Your Bridal Profile — personalised South Asian bridal styling",
+  description: "Find your body type and skin undertone, then get your personal bridal style report: silhouettes, colours, fabrics, jewellery and a look for every event.",
+  openGraph: {
+    title: "Your Bridal Profile",
+    description: "Discover your bridal body type & undertone — free. Unlock your full style report.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f1efec" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${deco.variable} ${cinzel.variable} ${play.variable}`}>
+      <body>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  );
+}
