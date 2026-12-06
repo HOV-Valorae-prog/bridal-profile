@@ -35,9 +35,11 @@ export default function AdminClient() {
 
   useEffect(() => { if (authed) load(pw, tab); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function act(id: string, action: "approve" | "reject") {
+  async function act(id: string, action: "approve" | "reject" | "delete") {
     let note: string | undefined;
-    if (action === "reject") {
+    if (action === "delete") {
+      if (!confirm(`Delete ${id} permanently? Use this for test or spam orders.`)) return;
+    } else if (action === "reject") {
       const n = prompt("Message to show the customer:", "We couldn't find this payment. Please check the Transaction ID and amount.");
       if (n === null) return;
       note = n;
@@ -50,6 +52,7 @@ export default function AdminClient() {
     const j = await r.json().catch(() => ({}));
     setBusy(null);
     if (!r.ok) { setMsg(j.error || "Error"); return; }
+    if (action === "delete") setMsg(`✓ ${id} deleted.`);
     if (action === "approve") setMsg(`✓ ${id} approved.${j.emailed ? " Report link emailed." : " Email not sent — send the report link on WhatsApp."}${j.aiWritten ? " (AI-personalised)" : ""}`);
     load();
   }
@@ -89,7 +92,8 @@ export default function AdminClient() {
                     {r.status === "submitted" || r.status === "rejected" || r.status === "awaiting_payment" ? (
                       <div className="row">
                         <button className="btn btn-primary" disabled={busy === r.id} onClick={() => act(r.id, "approve")}>{busy === r.id ? "Generating…" : "Approve"}</button>
-                        {r.status === "submitted" && <button className="btn" disabled={busy === r.id} onClick={() => act(r.id, "reject")}>Reject</button>}
+                        {r.status !== "rejected" && <button className="btn" disabled={busy === r.id} onClick={() => act(r.id, "reject")}>Reject</button>}
+                        <button className="btn" disabled={busy === r.id} onClick={() => act(r.id, "delete")}>Delete</button>
                       </div>
                     ) : r.reportLink ? (
                       <div className="row">

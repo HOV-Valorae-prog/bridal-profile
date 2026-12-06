@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/ids";
-import { getOrder, saveOrder } from "@/lib/store";
+import { deleteOrder, getOrder, saveOrder } from "@/lib/store";
 import { buildReport } from "@/lib/engine";
 import { personalise } from "@/lib/ai";
 import { emailReportReady } from "@/lib/email";
@@ -16,6 +16,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const o = await getOrder(id);
   if (!o) return NextResponse.json({ error: "Order not found." }, { status: 404 });
 
+  if (body.action === "delete") {
+    if (o.status === "paid") return NextResponse.json({ error: "Paid orders can't be deleted." }, { status: 400 });
+    await deleteOrder(o.id);
+    return NextResponse.json({ ok: true, status: "deleted" });
+  }
   if (body.action === "reject") {
     o.status = "rejected";
     o.note = String(body.note ?? "We couldn't find this payment. Please check the Transaction ID and amount.").slice(0, 300);

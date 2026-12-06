@@ -113,3 +113,15 @@ export async function txnRefUsed(ref: string, exceptId: string): Promise<boolean
   }
   return Object.values(await readFile()).some((o) => o.id !== exceptId && o.txnRef?.toUpperCase() === norm);
 }
+
+export async function deleteOrder(id: string): Promise<void> {
+  assertStorage();
+  if (sql) {
+    await ensureTable();
+    await sql`DELETE FROM orders WHERE id = ${id}`;
+    return;
+  }
+  const all = await readFile();
+  delete all[id];
+  await writeFile(all);
+}
