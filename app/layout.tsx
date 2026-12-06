@@ -9,10 +9,10 @@ const play = Playfair_Display({ subsets: ["latin"], weight: ["400", "600"], vari
 
 export const metadata: Metadata = {
   title: "Your Bridal Profile — personalised South Asian bridal styling",
-  description: "Find your body type and skin undertone, then get your personal bridal style report: silhouettes, colours, fabrics, jewellery and a look for every event.",
+  description: "Discover your most flattering bridal silhouette and your natural glow, then get your personal style report: outfits, colours, fabrics, jewellery and a look for every event.",
   openGraph: {
     title: "Your Bridal Profile",
-    description: "Discover your bridal body type & undertone — free. Unlock your full style report.",
+    description: "Discover your bridal silhouette & your glow — free. Unlock your full style report.",
     type: "website",
   },
 };

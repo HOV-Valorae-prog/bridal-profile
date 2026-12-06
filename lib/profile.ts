@@ -17,7 +17,7 @@ export interface ProfileInput {
     depth: Depth;
     undertone: Undertone;
     hex: string;
-    source: "camera" | "photo" | "quiz";
+    source: "camera" | "photo";
     vein?: string;
   };
   events: EventName[];
@@ -41,16 +41,19 @@ export function cleanProfile(raw: unknown): CleanProfile {
     bust: Number(m.bust),
     waist: Number(m.waist),
     hips: Number(m.hips),
-    height: m.height ? Number(m.height) : undefined,
+    height: Number(m.height),
+    weight: m.weight ? Number(m.weight) : undefined,
+    weightUnit: m.weightUnit === "lb" ? "lb" : "kg",
   };
   const errs = validateMeasurements(measurements);
   if (errs.length) throw new Error(errs[0]);
 
   const s = p.skin;
   if (!s || !DEPTHS.some((d) => d.name === s.depth) || !UNDERTONES.includes(s.undertone))
-    throw new Error("Please complete the skin tone step.");
+    throw new Error("Please complete the skin tone reading.");
+  if (s.source !== "camera" && s.source !== "photo") throw new Error("Please take a photo or use the live scanner for your skin tone.");
   const hex = /^#[0-9A-Fa-f]{6}$/.test(s.hex) ? s.hex.toUpperCase() : "#D4A57E";
-  const source = s.source === "camera" || s.source === "photo" ? s.source : "quiz";
+  const source = s.source;
   const vein = typeof s.vein === "string" ? s.vein.slice(0, 40) : undefined;
 
   const events = Array.isArray(p.events)

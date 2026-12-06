@@ -21,7 +21,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, x: number, y: number,
 }
 
 export async function makeShareCard(opts: {
-  bodyName: string; undertone: string; depth: string; skinHex: string; handle: string; site: string;
+  silhouette: string; glow: string; depth: string; skinHex: string; handle: string; site: string;
 }): Promise<Blob> {
   await document.fonts?.ready;
   const W = 1080, H = 1920;
@@ -47,8 +47,10 @@ export async function makeShareCard(opts: {
 
   x.fillStyle = "#4a3b3b";
   x.font = `700 92px ${deco}`;
-  let y = wrap(x, `The ${opts.undertone}`, W / 2, 470, 860, 110);
-  y = wrap(x, `${opts.bodyName} Bride`, W / 2, y, 860, 110);
+  let y = wrap(x, `${opts.silhouette} Silhouette`, W / 2, 470, 860, 110);
+  x.font = `700 72px ${deco}`;
+  x.fillStyle = "#a1474d";
+  y = wrap(x, opts.glow, W / 2, y + 10, 860, 90);
 
   // skin swatch
   const cy = y + 220;
@@ -59,10 +61,10 @@ export async function makeShareCard(opts: {
 
   x.fillStyle = "#4a3b3b";
   x.font = `600 48px ${cin}`;
-  x.fillText(`${opts.depth} · ${opts.undertone} undertone`, W / 2, cy + 260);
+  x.fillText(opts.depth, W / 2, cy + 260);
   x.font = `400 44px ${body}`;
   x.fillStyle = "#5e514e";
-  wrap(x, "Find your bridal body type, undertone & perfect colours", W / 2, cy + 360, 820, 62);
+  wrap(x, "Discover your bridal silhouette, your glow & your perfect colours", W / 2, cy + 360, 820, 62);
 
   x.fillStyle = "#a1474d";
   x.font = `600 46px ${cin}`;

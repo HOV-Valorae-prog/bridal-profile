@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
-  DEPTHS, QUIZ, analyseReading, checkLight, sampleFrame,
-  type CameraReading, type Depth, type LightCheck, type QuizAnswers,
+  GLOW, QUIZ, UNDERTONE_LINE, analyseReading, blendSkin, checkLight, sampleFrame,
+  type CameraReading, type LightCheck, type QuizAnswers,
 } from "@/lib/skin";
 
 const NEED = 24;
@@ -10,7 +10,6 @@ const NEED = 24;
 export interface SkinState {
   cam: CameraReading | null;
   camSource: "camera" | "photo" | null;
-  depth: Depth | null;
   answers: QuizAnswers;
 }
 
@@ -46,7 +45,7 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
 
   function accept(reading: CameraReading, source: "camera" | "photo") {
     const v = valRef.current;
-    onChange({ ...v, cam: reading, camSource: source, depth: reading.depth });
+    onChange({ ...v, cam: reading, camSource: source });
   }
 
   async function start(f: "user" | "environment") {
@@ -132,94 +131,108 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
   }
 
   const v = value;
+  const result = v.cam && v.camSource ? blendSkin(v.cam, v.camSource, v.answers) : null;
+  const answeredCount = Object.keys(v.answers).length;
   return (
     <div className="card">
-      <div className="step-head"><span className="badge">2</span><h2>Skin Tone & Undertone</h2></div>
+      <div className="step-head"><span className="badge">2</span><h2>Your Skin Tone</h2></div>
       <p className="muted">
-        Two parts: an optional reading of your inner wrist, then four quick questions. Together they give a far more
-        reliable undertone than either alone. Photos never leave your phone — all analysis happens on your device.
+        We read your skin tone and undertone from your inner wrist — the most accurate place, because it sees
+        the least sun. Your photo never leaves your phone; all analysis happens on your device.
       </p>
 
       {inApp && (
         <div className="banner">
           You&apos;re in Instagram&apos;s browser, which often blocks the live camera. <b>Take or upload a photo</b> works
-          fine — or tap <b>•••</b> → <b>Open in browser</b> for the live scanner.
+          perfectly — or tap <b>•••</b> → <b>Open in browser</b> for the live scanner.
         </div>
       )}
 
       <div className="inner">
-        <div className="label">Part 1 · Wrist reading (optional, recommended)</div>
         {mode === "live" ? (
           <>
             <div className="cam">
               <video ref={video} style={{ transform: facing === "user" ? "scaleX(-1)" : undefined }} />
               <div className="frame" aria-hidden />
-              <div className="top">INNER WRIST, PALM UP — NO FACE</div>
+              <div className="top">INNER WRIST, PALM UP</div>
               <div className="msg" aria-live="polite">{light.text}</div>
             </div>
             <div className="bar"><div style={{ width: prog + "%" }} /></div>
-            <div className="muted">Lighting grade: <b style={{ color: light.ok ? "var(--ok)" : "var(--err)" }}>{light.grade}</b> — locks in after {NEED} steady frames ({prog}%).</div>
+            <div className="muted">Lighting: <b style={{ color: light.ok ? "var(--ok)" : "var(--err)" }}>{light.grade === "A1" ? "perfect" : light.grade === "—" ? "waiting" : "adjust"}</b> — hold still for a moment ({prog}%).</div>
             <div className="row">
               <button className="btn" onClick={() => start(facing === "user" ? "environment" : "user")}>Switch camera</button>
-              <button className="btn" onClick={() => { halt(); setMode("idle"); }}>Stop</button>
+              <button className="btn" onClick={() => { halt(); setMode("idle"); }}>Cancel</button>
             </div>
           </>
+        ) : result ? (
+          <div className="rose" aria-live="polite">
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <div className="swatch" style={{ background: result.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
+              <div>
+                <div className="label">Your skin tone</div>
+                <div className="cinzel" style={{ fontSize: 20 }}>{GLOW[result.undertone]}</div>
+                <div style={{ fontSize: 13 }}>{result.depth} · {result.undertone.toLowerCase()} undertone</div>
+              </div>
+            </div>
+            <div style={{ fontSize: 13, lineHeight: 1.55 }}>{UNDERTONE_LINE[result.undertone]}</div>
+            <div className="row">
+              <label className="btn" style={{ cursor: "pointer" }}>
+                Retake photo
+                <input type="file" accept="image/*" capture="environment" onChange={fromPhoto} style={{ display: "none" }} />
+              </label>
+              <button className="btn" onClick={() => start("environment")}>Use live scanner</button>
+            </div>
+          </div>
         ) : (
           <>
-            <p className="muted">Hold your inner wrist, palm up, in soft daylight. Remove watches and bangles. No face needed.</p>
+            <ol className="muted" style={{ margin: 0, paddingLeft: 18 }}>
+              <li>Stand near a window in soft daylight (not direct sun).</li>
+              <li>Remove watches and bangles; no makeup or lotion on the wrist.</li>
+              <li>Photograph your inner wrist, palm up, filling the middle of the frame.</li>
+            </ol>
             {mode === "error" && <div className="alert" role="alert">{msg}</div>}
-            {v.cam && (
-              <div className="row" aria-live="polite">
-                <div className="swatch" style={{ background: v.cam.hex, width: 48, height: 48 }} />
-                <div style={{ fontSize: 13 }}>
-                  ✓ Reading captured ({v.camSource}) · {v.cam.depth} · veins: {v.cam.vein}
-                </div>
-              </div>
-            )}
             <div className="row">
               <label className="btn btn-primary" style={{ cursor: "pointer" }}>
                 📷 Take or upload a photo
                 <input type="file" accept="image/*" capture="environment" onChange={fromPhoto} style={{ display: "none" }} />
               </label>
-              <button className="btn btn-outline" onClick={() => start("environment")}>{v.cam ? "Retake with" : "Use"} live scanner</button>
+              <button className="btn btn-outline" onClick={() => start("environment")}>Use live scanner</button>
             </div>
           </>
         )}
       </div>
 
-      <div className="inner">
-        <div className="label">Part 2 · Your skin depth</div>
-        <p className="muted">{v.cam ? "We pre-selected this from your reading — adjust if it looks off." : "Tap the shade closest to your skin (inner arm, in daylight)."}</p>
-        <div className="depths">
-          {DEPTHS.map((d) => (
-            <button key={d.name} className="depth" aria-pressed={v.depth === d.name} onClick={() => onChange({ ...v, depth: d.name })}>
-              <i style={{ background: d.hex }} />
-              {d.name}
-            </button>
+      {result && (
+        <div className="inner">
+          <div className="label">Optional · fine-tune your result</div>
+          <p className="muted">Your reading is complete. If you like, answer any of these to make it even more precise{answeredCount ? ` (${answeredCount} of ${QUIZ.length} answered)` : ""}.</p>
+          {QUIZ.map((q) => (
+            <div className="quiz-q" key={q.id}>
+              <div>{q.q}</div>
+              <div className="row">
+                {q.options.map((o) => {
+                  const on = v.answers[q.id] === o.score;
+                  return (
+                    <button
+                      key={o.label}
+                      className="chip"
+                      aria-pressed={on}
+                      onClick={() => {
+                        const answers = { ...v.answers };
+                        if (on) delete answers[q.id];
+                        else answers[q.id] = o.score;
+                        onChange({ ...v, answers });
+                      }}
+                    >
+                      {o.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </div>
-      </div>
-
-      <div className="inner">
-        <div className="label">Part 3 · Undertone questions</div>
-        {QUIZ.map((q) => (
-          <div className="quiz-q" key={q.id}>
-            <div>{q.q}</div>
-            <div className="row">
-              {q.options.map((o) => (
-                <button
-                  key={o.label}
-                  className="chip"
-                  aria-pressed={v.answers[q.id] === o.score}
-                  onClick={() => onChange({ ...v, answers: { ...v.answers, [q.id]: o.score } })}
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      )}
     </div>
   );
 }

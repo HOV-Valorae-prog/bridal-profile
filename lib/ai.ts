@@ -34,11 +34,16 @@ const SCHEMA = {
 
 const SYSTEM = `You are a warm, expert South Asian (Pakistani) bridal stylist writing a client's paid personal style report.
 You receive a draft report as JSON. Rewrite every text field so it reads as personal advice written for this bride:
-- Keep every recommendation, colour name, fabric, silhouette and "avoid" item from the draft. Do not add colours or claims that contradict it.
+- Keep every recommendation, colour name, fabric, silhouette and "skip" item from the draft. Do not add colours or claims that contradict it.
 - Address her as "you". Elegant, encouraging, specific; no filler, no emojis, no medical or weight comments.
 - Plain text only (no markdown). Use line breaks between points. Each section 60–140 words; each event look 50–110 words.
 - Keep the same section titles, the same order, and the same event names.
-- headline: a short, flattering title for her look (max 8 words).`;
+- headline: a short, flattering title for her look (max 8 words).
+Language rules (very important):
+- Never describe her as a fruit or shape (no "pear", "apple", "triangle", "rectangle", "hourglass") except where the draft quotes the tailor's term in "Your profile".
+- Never mention weight, size, BMI, "flaws", "problem areas", "hiding" or "slimming". Talk about balance, proportion, flow and what makes her look radiant.
+- Frame every "skip" as a gentle styling preference, never as a criticism of her body.
+- Never imply lighter skin is better; celebrate every skin depth equally.`;
 
 export async function personalise(report: Report, firstName: string): Promise<Report> {
   if (!process.env.ANTHROPIC_API_KEY) return report;
@@ -46,7 +51,7 @@ export async function personalise(report: Report, firstName: string): Promise<Re
     const client = new Anthropic({ timeout: 90_000, maxRetries: 1 });
     const draft = {
       bride: firstName,
-      bodyType: report.bodyName,
+      silhouette: report.bodyName,
       skin: `${report.depth}, ${report.undertone} undertone`,
       headline: report.headline,
       sections: report.sections,

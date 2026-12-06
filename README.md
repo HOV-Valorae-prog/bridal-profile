@@ -5,8 +5,8 @@ personalised style report with a look for every wedding event. Prices in PKR.
 
 ## How it works
 
-1. **Free:** measurements → body type; wrist photo/live scan + 4-question quiz → skin depth & undertone; pick events.
-2. **Free reveal:** “The Warm Pear Bride” + an Instagram Story share card.
+1. **Free:** height + measurements (+ optional weight) → silhouette; wrist photo/live scan (required) → skin tone & undertone, with 3 optional refining questions; pick events.
+2. **Free reveal:** “Graceful Silhouette, Golden Glow” + an Instagram Story share card.
 3. **Paywall (Generate my Style):** name, email, WhatsApp, optional follower code (Rs. 2,500 → Rs. 1,500).
 4. **Payment:** buyer pays your ABL account by RAAST / JazzCash / Easypaisa / bank app, then enters the Transaction ID.
 5. **You approve** at `/admin` after checking your ABL statement → the report is generated on the server, emailed, and unlocked (with PDF download).

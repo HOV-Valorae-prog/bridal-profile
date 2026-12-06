@@ -7,7 +7,7 @@ import { formatPKR } from "@/lib/profile";
 interface OrderView {
   id: string; name: string; status: "awaiting_payment" | "submitted" | "paid" | "rejected";
   amount: number; discountCode: string | null; txnRef: string | null; note: string | null;
-  preview: { bodyName: string; undertone: string; depth: string; skinHex: string };
+  preview: { headline: string; bodyName: string; undertone: string; depth: string; skinHex: string };
   pay: { accountTitle: string; bankName: string; accountNumber: string; iban: string; raastId: string; instructions: string[] } | null;
 }
 
@@ -77,7 +77,7 @@ export default function PayClient({ id, token }: { id: string; token: string }) 
             <div className="price">{formatPKR(o.amount)}</div>
           </div>
         </div>
-        <div className="muted">The {o.preview.undertone} {o.preview.bodyName} Bride · {o.preview.depth}</div>
+        <div className="muted">{o.preview.headline}</div>
       </div>
 
       {o.status === "submitted" && (

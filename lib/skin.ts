@@ -2,30 +2,29 @@
 // image ever leaves the device) blended with a short undertone quiz.
 
 export type Undertone = "Warm" | "Cool" | "Neutral";
-export type Depth = "Fair" | "Light" | "Medium / Wheatish" | "Tan" | "Brown" | "Deep";
+export type Depth = "Light" | "Light-Medium" | "Medium / Wheatish" | "Tan" | "Rich Brown" | "Deep";
 
 export const DEPTHS: { name: Depth; hex: string }[] = [
-  { name: "Fair", hex: "#F3D9C6" },
-  { name: "Light", hex: "#E8C3A4" },
+  { name: "Light", hex: "#F3D9C6" },
+  { name: "Light-Medium", hex: "#E8C3A4" },
   { name: "Medium / Wheatish", hex: "#D4A57E" },
   { name: "Tan", hex: "#B9835A" },
-  { name: "Brown", hex: "#8D5A3B" },
+  { name: "Rich Brown", hex: "#8D5A3B" },
   { name: "Deep", hex: "#5C3A26" },
 ];
 
-export const isDeep = (d: Depth) => d === "Tan" || d === "Brown" || d === "Deep";
+export const isDeep = (d: string) => d === "Tan" || d === "Rich Brown" || d === "Brown" || d === "Deep";
 
-/** Each answer scores -1 (cool), 0 (neutral) or +1 (warm). */
+/** A flattering name for each undertone. */
+export const GLOW: Record<Undertone, string> = { Warm: "Golden Glow", Cool: "Rosy Glow", Neutral: "Luminous Glow" };
+export const UNDERTONE_LINE: Record<Undertone, string> = {
+  Warm: "Your skin has warm, golden undertones — gold, ivory and rich earthy jewel tones make you radiate.",
+  Cool: "Your skin has cool, rosy undertones — silver, pearl and berry-to-sapphire jewel tones make you radiate.",
+  Neutral: "Your skin has a beautiful balance of warm and cool — you can wear an unusually wide range of colours.",
+};
+
+/** Optional refinement questions. Each answer scores -1 (cool), 0 (neutral) or +1 (warm). */
 export const QUIZ = [
-  {
-    id: "veins",
-    q: "In daylight, the veins on your inner wrist look…",
-    options: [
-      { label: "Blue or purple", score: -1 },
-      { label: "Green or olive", score: 1 },
-      { label: "A mix / hard to tell", score: 0 },
-    ],
-  },
   {
     id: "metal",
     q: "Which jewellery makes your skin look brighter?",
@@ -39,18 +38,18 @@ export const QUIZ = [
     id: "sun",
     q: "In the sun, your skin usually…",
     options: [
-      { label: "Burns or goes pink", score: -1 },
-      { label: "Tans easily, golden", score: 1 },
-      { label: "Burns a little, then tans", score: 0 },
+      { label: "Goes pink first", score: -1 },
+      { label: "Turns golden easily", score: 1 },
+      { label: "A little pink, then golden", score: 0 },
     ],
   },
   {
     id: "white",
-    q: "Which looks better next to your face?",
+    q: "Which looks lovelier next to your face?",
     options: [
       { label: "Pure, bright white", score: -1 },
       { label: "Ivory / cream", score: 1 },
-      { label: "Both are fine", score: 0 },
+      { label: "Both are lovely", score: 0 },
     ],
   },
 ] as const;
@@ -71,7 +70,7 @@ export interface SkinResult {
   undertone: Undertone;
   deep: boolean;
   hex: string;
-  source: "camera" | "photo" | "quiz";
+  source: "camera" | "photo";
   vein?: string;
   confidence: "high" | "medium";
 }
@@ -80,26 +79,24 @@ export function depthHex(d: Depth) {
   return DEPTHS.find((x) => x.name === d)?.hex ?? "#D4A57E";
 }
 
-/** Combine quiz answers (each -1/0/1) and optional camera lean into an undertone. */
-export function blendSkin(
-  answers: QuizAnswers,
-  depth: Depth,
-  cam?: CameraReading | null,
-  source: SkinResult["source"] = "quiz",
-): SkinResult {
+/**
+ * The reading decides; optional answers refine it. The camera counts double
+ * (it is the measurement), the answers break ties and correct weak readings.
+ */
+export function blendSkin(cam: CameraReading, source: "camera" | "photo", answers: QuizAnswers = {}): SkinResult {
   const vals = Object.values(answers).filter((v): v is number => typeof v === "number");
-  const quiz = vals.reduce((a, b) => a + b, 0); // -4..4
-  const total = quiz + (cam ? cam.lean * 1.5 : 0);
-  const undertone: Undertone = total <= -1.5 ? "Cool" : total >= 1.5 ? "Warm" : "Neutral";
-  const agree = cam ? Math.sign(cam.lean) === Math.sign(quiz) || quiz === 0 : false;
+  const quiz = vals.reduce((a, b) => a + b, 0); // -3..3
+  const total = cam.lean * 2 + quiz;
+  const undertone: Undertone = total <= -1 ? "Cool" : total >= 1 ? "Warm" : "Neutral";
+  const agree = vals.length > 0 && (Math.sign(quiz) === Math.sign(cam.lean) || cam.lean === 0);
   return {
-    depth,
+    depth: cam.depth,
     undertone,
-    deep: isDeep(depth),
-    hex: cam?.hex ?? depthHex(depth),
-    source: cam ? source : "quiz",
-    vein: cam?.vein,
-    confidence: cam && agree && vals.length === QUIZ.length ? "high" : "medium",
+    deep: isDeep(cam.depth),
+    hex: cam.hex,
+    source,
+    vein: cam.vein,
+    confidence: agree && vals.length === QUIZ.length ? "high" : "medium",
   };
 }
 
@@ -180,7 +177,7 @@ export function analyseReading(rgb: number[], vn: number[] | null): CameraReadin
   const ita = (Math.atan2(L - 50, b) * 180) / Math.PI;
   const hue = (Math.atan2(b, a) * 180) / Math.PI;
   const depth: Depth =
-    ita > 55 ? "Fair" : ita > 41 ? "Light" : ita > 28 ? "Medium / Wheatish" : ita > 10 ? "Tan" : ita > -30 ? "Brown" : "Deep";
+    ita > 55 ? "Light" : ita > 41 ? "Light-Medium" : ita > 28 ? "Medium / Wheatish" : ita > 10 ? "Tan" : ita > -30 ? "Rich Brown" : "Deep";
   let vs = 0, vein = "Blue-green (mixed)";
   if (vn) {
     const sk = toLab(rgb), vl = toLab(vn);
