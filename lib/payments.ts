@@ -22,16 +22,19 @@ export interface PayDetails {
 }
 
 export function payDetails(): PayDetails {
+  const raast = process.env.PAY_RAAST_ID ?? "";
+  const iban = process.env.PAY_IBAN ?? "";
+  const target = [raast && "RAAST ID", iban && "IBAN"].filter(Boolean).join(" or ") || "account";
   return {
     accountTitle: process.env.PAY_ACCOUNT_TITLE ?? "",
     bankName: process.env.PAY_BANK_NAME ?? "Allied Bank Limited (ABL)",
     accountNumber: process.env.PAY_ACCOUNT_NUMBER ?? "",
-    iban: process.env.PAY_IBAN ?? "",
-    raastId: process.env.PAY_RAAST_ID ?? "",
+    iban,
+    raastId: raast,
     instructions: [
       "Open JazzCash, Easypaisa, or any banking app.",
-      "Choose “Send money → Bank account / RAAST”.",
-      "Pay to the RAAST ID or IBAN below — the amount must match exactly.",
+      `Choose “Send money → ${raast ? "RAAST / " : ""}Bank account (IBAN)”.`,
+      `Pay to the ${target} below — the amount must match exactly.`,
       "Copy the Transaction ID (TID) from the receipt and enter it below.",
     ],
   };
