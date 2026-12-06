@@ -21,5 +21,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     note: o.status === "rejected" ? o.note : null,
     preview: freePreview(o.profile),
     pay: o.status === "paid" ? null : payDetails(),
+    emailEnabled: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),
   });
 }

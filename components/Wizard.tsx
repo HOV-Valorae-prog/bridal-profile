@@ -313,8 +313,8 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
           <span className="price">{formatPKR(amount)}</span>
         </div>
         <label className="field"><span>Your name</span><input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-        <label className="field"><span>Email (your report link is sent here)</span><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
-        <label className="field"><span>WhatsApp number</span><input required type="tel" placeholder="03XX XXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" /></label>
+        <label className="field"><span>Email</span><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
+        <label className="field"><span>WhatsApp number (we send your report link here)</span><input required type="tel" placeholder="03XX XXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" /></label>
         <label className="field">
           <span>Follower discount code (optional)</span>
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-invalid={codeOk === false} />

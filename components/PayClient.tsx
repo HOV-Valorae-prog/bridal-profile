@@ -6,7 +6,7 @@ import { formatPKR } from "@/lib/profile";
 
 interface OrderView {
   id: string; name: string; status: "awaiting_payment" | "submitted" | "paid" | "rejected";
-  amount: number; discountCode: string | null; txnRef: string | null; note: string | null;
+  amount: number; discountCode: string | null; txnRef: string | null; note: string | null; emailEnabled: boolean;
   preview: { headline: string; bodyName: string; undertone: string; depth: string; skinHex: string };
   pay: { accountTitle: string; bankName: string; accountNumber: string; iban: string; raastId: string; instructions: string[] } | null;
 }
@@ -83,7 +83,7 @@ export default function PayClient({ id, token }: { id: string; token: string }) 
       {o.status === "submitted" && (
         <div className="card" aria-live="polite">
           <h2>Payment received — verifying ⏳</h2>
-          <p className="muted">We&apos;re confirming transaction <b>{o.txnRef}</b> with the bank. This page updates automatically, and we&apos;ll also email your report link. This usually takes a few minutes to a few hours.</p>
+          <p className="muted">We&apos;re confirming transaction <b>{o.txnRef}</b> with the bank. This page updates automatically, and we&apos;ll also send your report link {o.emailEnabled ? "by email" : "on WhatsApp"}. This usually takes a few minutes to a few hours.</p>
           <p className="muted">Bookmark this page to come back to it anytime.</p>
         </div>
       )}
