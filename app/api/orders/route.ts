@@ -17,8 +17,8 @@ export async function POST(req: Request) {
     const email = String(body.email ?? "").trim().toLowerCase().slice(0, 120);
     const phone = String(body.phone ?? "").replace(/[^\d+]/g, "").slice(0, 16);
     if (!name) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
-    if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Please enter a valid email — your report link is sent there." }, { status: 400 });
-    if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ error: "Please enter your WhatsApp / phone number." }, { status: 400 });
+    if (email && !EMAIL_RE.test(email)) return NextResponse.json({ error: "That email doesn't look right." }, { status: 400 });
+    if (phone && phone.replace(/\D/g, "").length < 10) return NextResponse.json({ error: "That WhatsApp number looks too short — check it or leave it blank." }, { status: 400 });
 
     const { amount, code } = priceFor(body.code);
     if (body.code && !code) return NextResponse.json({ error: "That discount code isn't valid." }, { status: 400 });

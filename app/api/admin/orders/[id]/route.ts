@@ -37,6 +37,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   o.note = null;
   await saveOrder(o);
   const link = `${siteUrl(req)}/r/${o.id}?k=${o.token}`;
-  const emailed = await emailReportReady(o.email, o.name.split(" ")[0], link);
+  const emailed = o.email ? await emailReportReady(o.email, o.name.split(" ")[0], link) : false;
   return NextResponse.json({ ok: true, status: o.status, link, emailed, aiWritten: !!o.report.aiWritten });
 }

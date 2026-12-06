@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getOrder } from "@/lib/store";
 import { safeEqual } from "@/lib/ids";
-import PrintButton from "@/components/PrintButton";
+import PdfButton from "@/components/PrintButton";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your Personal Style Report", robots: { index: false } };
@@ -26,7 +26,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
             <div className="muted">{r.depth} · {r.undertone} undertone</div>
           </div>
         </div>
-        <div className="row no-print"><PrintButton /></div>
+        <div className="row no-print"><PdfButton href={`/api/orders/${encodeURIComponent(o.id)}/pdf?k=${encodeURIComponent(k)}`} /></div>
       </div>
 
       <div className="card">
@@ -61,7 +61,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
           </div>
         ))}
       </div>
-      <p className="footer">Keep this link private — it&apos;s your personal access to this report.</p>
+      <p className="footer">Save your PDF now — this page is your private access to your report, so keep the link to yourself.</p>
     </div>
   );
 }

@@ -267,7 +267,6 @@ export default function Wizard() {
 
 function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onClose: () => void; onCreated: (id: string, token: string) => void }) {
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [codeOk, setCodeOk] = useState<boolean | null>(null);
@@ -293,7 +292,7 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
       const r = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile, name, email, phone, code: code.trim() || undefined }),
+        body: JSON.stringify({ profile, name, phone, code: code.trim() || undefined }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Something went wrong.");
@@ -313,8 +312,7 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
           <span className="price">{formatPKR(amount)}</span>
         </div>
         <label className="field"><span>Your name</span><input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-        <label className="field"><span>Email</span><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
-        <label className="field"><span>WhatsApp number (we send your report link here)</span><input required type="tel" placeholder="03XX XXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" /></label>
+        <label className="field"><span>WhatsApp number (optional — only if we need to reach you about your payment)</span><input type="tel" placeholder="03XX XXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" /></label>
         <label className="field">
           <span>Follower discount code (optional)</span>
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-invalid={codeOk === false} />
@@ -323,7 +321,7 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
         {codeOk === false && <div className="alert">That code isn&apos;t valid.</div>}
         {err && <div className="alert" role="alert">{err}</div>}
         <button className="btn btn-primary btn-big" disabled={busy}>{busy ? "Please wait…" : `Continue to payment · ${formatPKR(amount)}`}</button>
-        <p className="muted" style={{ textAlign: "center" }}>Pay by RAAST, JazzCash, Easypaisa or any bank app.</p>
+        <p className="muted" style={{ textAlign: "center" }}>Pay by RAAST, JazzCash, Easypaisa or any bank app. Once confirmed, you download your report as a PDF right here.</p>
       </form>
     </div>
   );

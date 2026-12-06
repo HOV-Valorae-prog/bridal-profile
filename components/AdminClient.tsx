@@ -53,7 +53,7 @@ export default function AdminClient() {
     setBusy(null);
     if (!r.ok) { setMsg(j.error || "Error"); return; }
     if (action === "delete") setMsg(`✓ ${id} deleted.`);
-    if (action === "approve") setMsg(`✓ ${id} approved.${j.emailed ? " Report link emailed." : " Email not sent — send the report link on WhatsApp."}${j.aiWritten ? " (AI-personalised)" : ""}`);
+    if (action === "approve") setMsg(`✓ ${id} approved. Her page unlocks automatically with the PDF download.${j.emailed ? " Report link also emailed." : ""}${j.aiWritten ? " (AI-personalised)" : ""}`);
     load();
   }
 
@@ -85,7 +85,7 @@ export default function AdminClient() {
               {rows.map((r) => (
                 <tr key={r.id}>
                   <td><b>{r.id}</b><br /><span className="muted">{new Date(r.createdAt).toLocaleString("en-PK")}</span><br />{r.status}</td>
-                  <td>{r.name}<br /><a href={`mailto:${r.email}`}>{r.email}</a><br /><a href={`https://wa.me/${r.phone.replace(/^0/, "92").replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{r.phone}</a></td>
+                  <td>{r.name}{r.email && <><br /><a href={`mailto:${r.email}`}>{r.email}</a></>}{r.phone && <><br /><a href={`https://wa.me/${r.phone.replace(/^0/, "92").replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{r.phone}</a></>}</td>
                   <td>{formatPKR(r.amount)}{r.discountCode && <><br /><span className="muted">code {r.discountCode}</span></>}</td>
                   <td>{r.txnRef ? <><b>{r.txnRef}</b><br />{r.payMethod} · {r.payerName}</> : <span className="muted">—</span>}{r.note && <><br /><span className="muted">{r.note}</span></>}</td>
                   <td>
