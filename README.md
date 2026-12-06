@@ -33,11 +33,18 @@ analysis runs only in the buyer's browser — images are never uploaded.
 
 Selling reports is commercial use, which needs a Vercel **Pro** plan.
 
+## Other hosts (Railway, Netlify, any Node server)
+
+The app is a standard Next.js server: build with `npm run build`, start with
+`npm start` (it reads `PORT`). Set the same environment variables as above,
+with `DATABASE_URL` from neon.tech (or any Postgres). Vercel Analytics only
+loads on Vercel.
+
 ## Local development
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in ADMIN_PASSWORD at least
+cp .env.example .env.local   # fill in ADMIN_PASSWORD; add ALLOW_FILE_STORE=1 to test without a database
 npm run dev
 ```
 

@@ -58,7 +58,10 @@ async function writeFile(all: Record<string, Order>) {
   await fs.writeFile(FILE, JSON.stringify(all, null, 2));
 }
 function assertStorage() {
-  if (!sql && process.env.VERCEL) throw new Error("Database is not configured (DATABASE_URL missing).");
+  // In production a real database is required on every host; the JSON file
+  // is only for local testing (set ALLOW_FILE_STORE=1 to use it).
+  if (!sql && process.env.NODE_ENV === "production" && !process.env.ALLOW_FILE_STORE)
+    throw new Error("Database is not configured (DATABASE_URL missing).");
 }
 
 export async function saveOrder(o: Order): Promise<void> {
