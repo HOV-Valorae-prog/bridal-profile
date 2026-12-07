@@ -1,9 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 
-interface Fb { id: string; createdAt: string; kind: "result" | "report" | "contact"; rating: number | null; message: string; name: string; reply: string; orderId: string | null }
-const KIND = { result: "Free result", report: "Paid report", contact: "Contact message" };
-const FILTERS = [{ k: "", t: "All" }, { k: "contact", t: "Messages" }, { k: "report", t: "From paid reports" }, { k: "result", t: "From free results" }];
+interface Fb { id: string; createdAt: string; kind: "result" | "report" | "contact" | "landing"; rating: number | null; message: string; name: string; reply: string; orderId: string | null }
+const KIND = { result: "Free result", report: "Paid report", contact: "Contact message", landing: "Landing page" };
+const FILTERS = [{ k: "", t: "All" }, { k: "contact", t: "Messages" }, { k: "report", t: "From paid reports" }, { k: "result", t: "From free results" }, { k: "landing", t: "From landing page" }];
 
 export default function FeedbackAdmin({ pw, onAuthFail }: { pw: string; onAuthFail: () => void }) {
   const [rows, setRows] = useState<Fb[] | null>(null);

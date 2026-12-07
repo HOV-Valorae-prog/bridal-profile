@@ -4,7 +4,7 @@ import { neon } from "@neondatabase/serverless";
 import { promises as fs } from "fs";
 import path from "path";
 
-export type FeedbackKind = "result" | "report" | "contact";
+export type FeedbackKind = "result" | "report" | "contact" | "landing";
 export interface Feedback {
   id: string;
   createdAt: string;

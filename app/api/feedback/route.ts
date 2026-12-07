@@ -15,14 +15,28 @@ function limited(ip: string) {
   return list.length > 5;
 }
 
+// The separate landing site posts its feedback here, so allow cross-site calls.
+// This endpoint is public and uses no cookies, so allowing any origin is safe.
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+
+export function OPTIONS() {
+  return new Response(null, { status: 204, headers: CORS });
+}
+
 export async function POST(req: Request) {
+  const res = await handle(req);
+  for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v);
+  return res;
+}
+
+async function handle(req: Request) {
   const b = await req.json().catch(() => null);
   if (!b) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   if (b.website) return NextResponse.json({ ok: true }); // honeypot field filled by bots
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon";
   if (limited(ip)) return NextResponse.json({ error: "Too many messages — please try again a little later." }, { status: 429 });
 
-  const kind: FeedbackKind = ["result", "report", "contact"].includes(b.kind) ? b.kind : "result";
+  const kind: FeedbackKind = ["result", "report", "contact", "landing"].includes(b.kind) ? b.kind : "result";
   const rating = Number.isInteger(b.rating) && b.rating >= 1 && b.rating <= 5 ? b.rating : null;
   const message = String(b.message ?? "").trim().slice(0, 2000);
   const name = String(b.name ?? "").trim().slice(0, 80);
