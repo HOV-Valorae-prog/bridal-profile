@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getOrder } from "@/lib/store";
 import { safeEqual } from "@/lib/ids";
+import FeedbackBox from "@/components/FeedbackBox";
 import PdfButton from "@/components/PrintButton";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +62,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
           </div>
         ))}
       </div>
+      <FeedbackBox kind="report" orderId={o.id} />
       <p className="footer">Save your PDF now — this page is your private access to your report, so keep the link to yourself.</p>
     </div>
   );

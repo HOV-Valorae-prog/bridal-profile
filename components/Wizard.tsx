@@ -12,6 +12,7 @@ import {
   type EventName, type ProfileInput,
 } from "@/lib/profile";
 import { makeShareCard, shareOrDownload } from "@/lib/sharecard";
+import FeedbackBox from "./FeedbackBox";
 import SkinStep, { type SkinState } from "./SkinStep";
 
 type Raw = { unit: Unit; height: string; bust: string; waist: string; hips: string; weight: string; weightUnit: WeightUnit };
@@ -244,6 +245,7 @@ export default function Wizard() {
               <button className="btn btn-primary btn-big" onClick={() => { setCheckout(true); track("paywall_open"); }}>Generate my Style</button>
             </div>
           </div>
+          <FeedbackBox kind="result" />
           <div className="row"><button className="btn" onClick={() => go(2)}>← Back</button><button className="btn" onClick={() => { localStorage.removeItem(KEY); setS(EMPTY); }}>Start over</button></div>
         </>
       )}

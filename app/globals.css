@@ -84,3 +84,16 @@ table.adm td, table.adm th { border-bottom: 1px solid #e3dfda; padding: 8px 6px;
   .report-sec, .look { break-inside: avoid; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* feedback */
+.field textarea { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); letter-spacing: normal; text-transform: none; width: 100%; resize: vertical; }
+.hearts { display: flex; gap: 6px; }
+.hearts button { background: none; border: 0; font-size: 34px; line-height: 1; color: #dccfcb; cursor: pointer; padding: 4px; min-width: 44px; min-height: 44px; }
+.hearts button.on { color: #a1474d; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* legal pages + footer */
+.legal h2 { font-size: 20px; margin: 8px 0 0; }
+.legal p, .legal li { font-size: 15px; line-height: 1.75; margin: 0; }
+.legal ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 8px 16px 40px; font-size: 13px; }
+.site-footer a { color: var(--muted); }

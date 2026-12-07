@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { formatPKR } from "@/lib/profile";
+import FeedbackAdmin from "./FeedbackAdmin";
 
 interface Row {
   id: string; createdAt: string; name: string; email: string; phone: string; amount: number;
@@ -13,6 +14,7 @@ const TABS = [
   { k: "awaiting_payment", t: "Not paid yet" },
   { k: "rejected", t: "Rejected" },
   { k: "", t: "All" },
+  { k: "feedback", t: "Feedback" },
 ];
 
 export default function AdminClient() {
@@ -33,7 +35,7 @@ export default function AdminClient() {
     sessionStorage.setItem("bp-admin", p);
   }, [pw, tab]);
 
-  useEffect(() => { if (authed) load(pw, tab); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (authed && tab !== "feedback") load(pw, tab); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function act(id: string, action: "approve" | "reject" | "delete") {
     let note: string | undefined;
@@ -57,6 +59,8 @@ export default function AdminClient() {
     load();
   }
 
+  const logout = useCallback(() => setAuthed(false), []);
+
   if (!authed) {
     return (
       <div className="wrap" style={{ maxWidth: 420 }}>
@@ -73,8 +77,9 @@ export default function AdminClient() {
   const total = rows.filter((r) => r.status === "paid").reduce((a, r) => a + r.amount, 0);
   return (
     <div className="wrap" style={{ maxWidth: 1100 }}>
-      <div className="between"><h1 style={{ fontSize: 30 }}>Orders</h1><button className="btn" onClick={() => load()}>Refresh</button></div>
+      <div className="between"><h1 style={{ fontSize: 30 }}>{tab === "feedback" ? "Feedback" : "Orders"}</h1>{tab !== "feedback" && <button className="btn" onClick={() => load()}>Refresh</button>}</div>
       <div className="row">{TABS.map((t) => <button key={t.k} className="chip" aria-pressed={tab === t.k} onClick={() => { setTab(t.k); setMsg(""); }}>{t.t}</button>)}</div>
+      {tab === "feedback" ? <FeedbackAdmin pw={pw} onAuthFail={logout} /> : <>
       {msg && <div className="okbox">{msg}</div>}
       {tab === "paid" && <div className="muted">Revenue in this list: <b>{formatPKR(total)}</b> from {rows.length} orders</div>}
       <div className="card" style={{ overflowX: "auto" }}>
@@ -108,6 +113,7 @@ export default function AdminClient() {
           </table>
         )}
       </div>
+      </>}
     </div>
   );
 }

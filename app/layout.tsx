@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Cinzel_Decorative, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const deco = Cinzel_Decorative({ subsets: ["latin"], weight: "700", variable: "--f-deco" });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${deco.variable} ${cinzel.variable} ${play.variable}`}>
       <body>
         {children}
+        <SiteFooter />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
