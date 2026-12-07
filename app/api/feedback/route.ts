@@ -41,6 +41,8 @@ async function handle(req: Request) {
   const message = String(b.message ?? "").trim().slice(0, 2000);
   const name = String(b.name ?? "").trim().slice(0, 80);
   const reply = String(b.reply ?? "").trim().slice(0, 120);
+  const topic = String(b.topic ?? "").trim().slice(0, 60);
+  const org = String(b.org ?? "").trim().slice(0, 120);
   const orderId = /^BP-[A-Z0-9]{4,12}$/.test(String(b.orderId ?? "")) ? String(b.orderId) : null;
   if (!rating && !message) return NextResponse.json({ error: "Please choose a rating or write a few words." }, { status: 400 });
   if (kind === "contact" && !message) return NextResponse.json({ error: "Please write your message." }, { status: 400 });
@@ -50,6 +52,7 @@ async function handle(req: Request) {
       id: "FB-" + randomBytes(5).toString("hex").toUpperCase(),
       createdAt: new Date().toISOString(),
       kind, rating, message, name, reply, orderId,
+      ...(topic ? { topic } : {}), ...(org ? { org } : {}),
     });
   } catch (e) {
     console.error("feedback", e);

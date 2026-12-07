@@ -14,6 +14,8 @@ export interface Feedback {
   name: string;
   reply: string; // email or WhatsApp to reply to (contact form)
   orderId: string | null;
+  topic?: string; // landing enquiries: Investor, Government, Boutique…
+  org?: string;
 }
 
 const url = process.env.DATABASE_URL;
