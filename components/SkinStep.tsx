@@ -4,6 +4,7 @@ import {
   GLOW, QUIZ, UNDERTONE_LINE, analyseReading, blendSkin, checkLight, sampleFrame,
   type CameraReading, type LightCheck, type QuizAnswers,
 } from "@/lib/skin";
+import Icon from "./Icons";
 
 const NEED = 24;
 
@@ -135,16 +136,12 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
   const answeredCount = Object.keys(v.answers).length;
   return (
     <div className="card">
-      <div className="step-head"><span className="badge">2</span><h2>Your Skin Tone</h2></div>
-      <p className="muted">
-        We read your skin tone and undertone from your inner wrist — the most accurate place, because it sees
-        the least sun. Your photo never leaves your phone; all analysis happens on your device.
-      </p>
+      <div className="step-head"><span className="badge">2</span><h2>Your Glow</h2></div>
+      <p className="tip"><Icon name="lock" size={16} /> A photo of your inner wrist · stays on your phone</p>
 
       {inApp && (
         <div className="banner">
-          You&apos;re in Instagram&apos;s browser, which often blocks the live camera. <b>Take or upload a photo</b> works
-          perfectly — or tap <b>•••</b> → <b>Open in browser</b> for the live scanner.
+          In Instagram? Use <b>Take a photo</b> — or <b>•••</b> → <b>Open in browser</b> for the live scanner.
         </div>
       )}
 
@@ -158,23 +155,23 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
               <div className="msg" aria-live="polite">{light.text}</div>
             </div>
             <div className="bar"><div style={{ width: prog + "%" }} /></div>
-            <div className="muted">Lighting: <b style={{ color: light.ok ? "var(--ok)" : "var(--err)" }}>{light.grade === "A1" ? "perfect" : light.grade === "—" ? "waiting" : "adjust"}</b> — hold still for a moment ({prog}%).</div>
+            <div className="muted">Light: <b style={{ color: light.ok ? "var(--ok)" : "var(--err)" }}>{light.grade === "A1" ? "perfect" : light.grade === "—" ? "waiting" : "adjust"}</b> · hold still {prog}%</div>
             <div className="row">
               <button className="btn" onClick={() => start(facing === "user" ? "environment" : "user")}>Switch camera</button>
               <button className="btn" onClick={() => { halt(); setMode("idle"); }}>Cancel</button>
             </div>
           </>
         ) : result ? (
-          <div className="rose" aria-live="polite">
+          <div className="rose step-anim" aria-live="polite">
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <div className="swatch" style={{ background: result.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
+              <div className="swatch pop" style={{ background: result.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
               <div>
                 <div className="label">Your skin tone</div>
                 <div className="cinzel" style={{ fontSize: 17 }}>{GLOW[result.undertone]}</div>
                 <div style={{ fontSize: 13 }}>{result.depth} · {result.undertone.toLowerCase()} undertone</div>
               </div>
             </div>
-            <div style={{ fontSize: 13, lineHeight: 1.55 }}>{UNDERTONE_LINE[result.undertone]}</div>
+            <div className="small">{UNDERTONE_LINE[result.undertone]}</div>
             <div className="row">
               <label className="btn" style={{ cursor: "pointer" }}>
                 Retake photo
@@ -185,15 +182,15 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
           </div>
         ) : (
           <>
-            <ol className="muted" style={{ margin: 0, paddingLeft: 18 }}>
-              <li>Stand near a window in soft daylight (not direct sun).</li>
-              <li>Remove watches and bangles; no makeup or lotion on the wrist.</li>
-              <li>Photograph your inner wrist, palm up, filling the middle of the frame.</li>
-            </ol>
+            <div className="tips3 stagger">
+              <div><span className="inc-icon"><Icon name="sun" size={24} /></span>Soft daylight</div>
+              <div><span className="inc-icon"><Icon name="bangle" size={24} /></span>No bangles</div>
+              <div><span className="inc-icon"><Icon name="hand" size={24} /></span>Wrist, palm up</div>
+            </div>
             {mode === "error" && <div className="alert" role="alert">{msg}</div>}
             <div className="row">
               <label className="btn btn-primary" style={{ cursor: "pointer" }}>
-                📷 Take or upload a photo
+                📷 Take a photo
                 <input type="file" accept="image/*" capture="environment" onChange={fromPhoto} style={{ display: "none" }} />
               </label>
               <button className="btn btn-outline" onClick={() => start("environment")}>Use live scanner</button>
@@ -203,9 +200,8 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
       </div>
 
       {result && (
-        <div className="inner">
-          <div className="label">Optional · fine-tune your result</div>
-          <p className="muted">Your reading is complete. If you like, answer any of these to make it even more precise{answeredCount ? ` (${answeredCount} of ${QUIZ.length} answered)` : ""}.</p>
+        <details className="inner fold">
+          <summary><span className="label">Fine-tune · optional</span><span className="muted">{answeredCount}/{QUIZ.length}</span></summary>
           {QUIZ.map((q) => (
             <div className="quiz-q" key={q.id}>
               <div>{q.q}</div>
@@ -231,7 +227,7 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
               </div>
             </div>
           ))}
-        </div>
+        </details>
       )}
     </div>
   );

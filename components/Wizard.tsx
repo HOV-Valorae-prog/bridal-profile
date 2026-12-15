@@ -6,13 +6,15 @@ import {
   BODY_NAMES, BODY_SHORT, BODY_SUMMARY, classifyBody, validateMeasurements,
   type Measurements, type Unit, type WeightUnit,
 } from "@/lib/body";
-import { GLOW, UNDERTONE_LINE, blendSkin } from "@/lib/skin";
+import { GLOW, blendSkin } from "@/lib/skin";
 import {
   EVENTS, FREE_PILOT, FOLLOWER_DISCOUNT_PKR, INSTAGRAM_HANDLE, PRICE_PKR, formatPKR,
   type EventName, type ProfileInput,
 } from "@/lib/profile";
 import { makeShareCard, shareOrDownload } from "@/lib/sharecard";
 import FeedbackBox from "./FeedbackBox";
+import Figure from "./Figure";
+import Icon, { EVENT_ICON } from "./Icons";
 import SkinStep, { type SkinState } from "./SkinStep";
 
 type Raw = { unit: Unit; height: string; bust: string; waist: string; hips: string; weight: string; weightUnit: WeightUnit };
@@ -25,13 +27,20 @@ const EMPTY: Saved = {
   skin: { cam: null, camSource: null, answers: {} },
   events: [],
 };
-const STEPS = ["Measurements", "Skin tone", "Events", "Your result"];
+const STEPS = ["Shape", "Glow", "Events", "Result"];
+const STEP_ICONS = ["dress", "sun", "calendar", "sparkle"];
+const INCLUDED: [string, string][] = [
+  ["sparkle", "Your profile"],
+  ["dress", "Silhouette plan"], ["height", "Proportions"], ["palette", "8 colours"], ["fabric", "Fabrics"],
+  ["veil", "Dupatta"], ["gem", "Jewellery"], ["lips", "Makeup"], ["list", "Checklist"], ["ban", "Styles to skip"],
+];
 
 export default function Wizard() {
   const router = useRouter();
   const [s, setS] = useState<Saved>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [focus, setFocus] = useState<"height" | "bust" | "waist" | "hips" | null>(null);
   const [checkout, setCheckout] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [lastOrder, setLastOrder] = useState<{ id: string; token: string } | null>(null);
@@ -97,29 +106,36 @@ export default function Wizard() {
 
   return (
     <div className="wrap">
-      <header style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <header className="hero">
         <h1>Your Bridal Profile</h1>
-        <p className="lead">Discover your most flattering silhouette and your natural glow — then unlock personalised South Asian bridal styling for every event.</p>
-        <div className="progress" aria-label={`Step ${s.step + 1} of 4`}>
-          {STEPS.map((t, i) => <span key={t} className={i <= s.step ? "on" : ""} title={t} />)}
-        </div>
+        <p className="lead">Shape · Glow · Style</p>
+        <nav className="stepper" aria-label={`Step ${s.step + 1} of 4`}>
+          <div className="stepper-line"><div style={{ width: `${(s.step / 3) * 100}%` }} /></div>
+          {STEPS.map((t, i) => (
+            <button key={t} type="button" className={`st${i < s.step ? " done" : ""}${i === s.step ? " now" : ""}`}
+              disabled={i > s.step} onClick={() => i < s.step && go(i)} aria-current={i === s.step ? "step" : undefined}>
+              <span className="st-dot"><Icon name={STEP_ICONS[i]} size={18} /></span>
+              <span className="st-label">{t}</span>
+            </button>
+          ))}
+        </nav>
         {lastOrder && s.step === 0 && (
-          <a className="muted" href={`/pay/${lastOrder.id}?k=${lastOrder.token}`}>Already ordered? Open your report / payment status →</a>
+          <a className="muted" href={`/pay/${lastOrder.id}?k=${lastOrder.token}`}>Already have a report? Open it →</a>
         )}
       </header>
 
       {s.step === 0 && (
-        <div className="card">
-          <div className="step-head"><span className="badge">1</span><h2>Your Silhouette</h2></div>
-          <p className="muted">Measure over light clothing with the tape level and snug, not tight. Bust: fullest point. Waist: narrowest point. Hips: fullest point. Your height and frame help us tailor proportions — length, volume and embroidery scale — just for you.</p>
+        <div className="card step-anim" key="s0">
           <div className="between">
-            <span className="muted">Measurements unit</span>
+            <div className="step-head"><span className="badge">1</span><h2>Your Shape</h2></div>
             <div className="seg">
               <button aria-pressed={s.raw.unit === "in"} onClick={() => switchUnit("in")}>inches</button>
               <button aria-pressed={s.raw.unit === "cm"} onClick={() => switchUnit("cm")}>cm</button>
             </div>
           </div>
-          <div className="grid">
+          <div className="measure">
+            <Figure bust={m.bust} waist={m.waist} hips={m.hips} focus={focus} />
+            <div className="measure-fields">
             {(["height", "bust", "waist", "hips"] as const).map((k) => (
               <label className="field" key={k}>
                 <span>{k[0].toUpperCase() + k.slice(1)} ({s.raw.unit})</span>
@@ -128,60 +144,64 @@ export default function Wizard() {
                   placeholder={k === "height" ? (s.raw.unit === "in" ? "e.g. 63 (5'3\")" : "e.g. 160") : "0"}
                   value={s.raw[k]}
                   onChange={(e) => setRaw(k, e.target.value)}
-                  onBlur={() => setTouched(true)}
+                  onFocus={() => setFocus(k)}
+                  onBlur={() => { setTouched(true); setFocus(null); }}
                 />
               </label>
             ))}
-            <label className="field">
-              <span>Weight (optional, {s.raw.weightUnit})</span>
-              <input type="number" inputMode="decimal" min="0" step="0.1" placeholder="optional"
+            </div>
+          </div>
+          <p className="tip"><Icon name="ruler" size={18} /> Tape level &amp; snug, over light clothing</p>
+          <div className="weight-row">
+            <label className="field" style={{ flex: 1 }}>
+              <span>Weight <small className="pill"><Icon name="lock" size={12} /> optional · private</small></span>
+              <input type="number" inputMode="decimal" min="0" step="0.1" placeholder={s.raw.weightUnit}
                 value={s.raw.weight} onChange={(e) => setRaw("weight", e.target.value)} onBlur={() => setTouched(true)} />
             </label>
-          </div>
-          <div className="between">
-            <span className="muted">Weight is private and optional — it only helps us choose fabric weight and embroidery scale. It never appears in your results.</span>
             <div className="seg">
               <button aria-pressed={s.raw.weightUnit === "kg"} onClick={() => switchWeight("kg")}>kg</button>
               <button aria-pressed={s.raw.weightUnit === "lb"} onClick={() => switchWeight("lb")}>lb</button>
             </div>
           </div>
           {bodyKey ? (
-            <div className="rose" aria-live="polite">
-              <div className="label">Your silhouette</div>
-              <div className="cinzel" style={{ fontSize: 19 }}>{BODY_NAMES[bodyKey]}</div>
-              <div style={{ fontSize: 13, lineHeight: 1.55, color: "var(--soft)" }}>{BODY_SUMMARY[bodyKey]}</div>
+            <div className="reveal" aria-live="polite" key={bodyKey}>
+              <span className="reveal-icon"><Icon name="sparkle" size={20} /></span>
+              <div>
+                <div className="label">You are</div>
+                <div className="cinzel" style={{ fontSize: 18 }}>{BODY_NAMES[bodyKey]}</div>
+              </div>
             </div>
           ) : touched && m.bust && m.waist && m.hips ? (
             <div className="alert" role="alert">{errs[0]}</div>
           ) : (
-            <div className="hint">Enter your height, bust, waist and hips — we&apos;ll reveal your silhouette instantly.</div>
+            <div className="hint"><Icon name="sparkle" size={16} /> Your shape appears as you type</div>
           )}
-          <button className="btn btn-primary" disabled={!bodyKey} onClick={() => go(1)}>Next: skin tone →</button>
+          <button className="btn btn-primary" disabled={!bodyKey} onClick={() => go(1)}>Next: your glow →</button>
         </div>
       )}
 
       {s.step === 1 && (
-        <>
+        <div className="stack step-anim" key="s1">
           <SkinStep value={s.skin} onChange={(skinState) => setS((p) => ({ ...p, skin: skinState }))} />
-          {!skin && <div className="hint">Take a photo or use the live scanner to continue — we&apos;ll read your skin tone for you.</div>}
           <div className="row">
             <button className="btn" onClick={() => go(0)}>← Back</button>
             <button className="btn btn-primary" disabled={!skin} onClick={() => go(2)}>Next: your events →</button>
           </div>
-        </>
+        </div>
       )}
 
       {s.step === 2 && (
-        <div className="card">
-          <div className="step-head"><span className="badge">3</span><h2>Your Wedding Events</h2></div>
-          <p className="muted">Select every event you&apos;re dressing for — your report includes a complete look for each one.</p>
-          <div className="row">
+        <div className="card step-anim" key="s2">
+          <div className="step-head"><span className="badge">3</span><h2>Your Events</h2></div>
+          <p className="tip">Tap each one — you get a full look for every event</p>
+          <div className="tiles">
             {EVENTS.map((e) => {
               const on = s.events.includes(e);
               return (
-                <button key={e} className="chip" aria-pressed={on}
+                <button key={e} className="tile" aria-pressed={on}
                   onClick={() => setS((p) => ({ ...p, events: on ? p.events.filter((x) => x !== e) : [...p.events, e] }))}>
-                  {e}
+                  <span className="tile-icon"><Icon name={EVENT_ICON[e]} size={26} /></span>
+                  <span>{e}</span>
                 </button>
               );
             })}
@@ -195,51 +215,40 @@ export default function Wizard() {
 
       {s.step === 3 && bodyKey && skin && (
         <>
-          <div className="card" aria-live="polite">
-            <div className="label">Your free result</div>
-            <h2 style={{ fontSize: 20 }}>{BODY_SHORT[bodyKey]} Silhouette, {GLOW[skin.undertone]}</h2>
-            <div className="grid2">
+          <div className="card result-card step-anim" aria-live="polite" key="s3">
+            <div className="label" style={{ textAlign: "center" }}>Your result</div>
+            <div className="result-hero">
+              <div className="result-sw pop" style={{ background: skin.hex }} />
+              <h2 style={{ fontSize: 21, textAlign: "center" }}>{BODY_SHORT[bodyKey]} Silhouette<br />{GLOW[skin.undertone]}</h2>
+            </div>
+            <div className="grid2 stagger">
               <div className="rose">
-                <div className="label">Your silhouette</div>
-                <div className="cinzel" style={{ fontSize: 17 }}>{BODY_NAMES[bodyKey]}</div>
-                <div style={{ fontSize: 13, lineHeight: 1.55 }}>{BODY_SUMMARY[bodyKey]}</div>
+                <div className="label"><Icon name="dress" size={16} /> Silhouette</div>
+                <div className="cinzel" style={{ fontSize: 16 }}>{BODY_NAMES[bodyKey]}</div>
+                <div className="small">{BODY_SUMMARY[bodyKey]}</div>
               </div>
               <div className="rose">
-                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  <div className="swatch" style={{ background: skin.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
-                  <div>
-                    <div className="label">Your skin tone</div>
-                    <div className="cinzel" style={{ fontSize: 16 }}>{GLOW[skin.undertone]}</div>
-                    <div style={{ fontSize: 13 }}>{skin.depth} · {skin.undertone.toLowerCase()} undertone</div>
-                  </div>
-                </div>
-                <div style={{ fontSize: 13, lineHeight: 1.55 }}>{UNDERTONE_LINE[skin.undertone]}</div>
+                <div className="label"><Icon name="sun" size={16} /> Glow</div>
+                <div className="cinzel" style={{ fontSize: 16 }}>{GLOW[skin.undertone]}</div>
+                <div className="small">{skin.depth} · {skin.undertone.toLowerCase()} undertone</div>
               </div>
             </div>
             <button className="btn btn-outline" onClick={share} disabled={sharing}>{sharing ? "Creating…" : "Share my result to Instagram Story"}</button>
           </div>
 
-          <div className="card">
-            <h2>Your Personal Style Report</h2>
-            <p className="muted">{FREE_PILOT ? "Get" : "Unlock"} your complete bridal styling plan — tailored to your silhouette, height, frame, skin tone and events:</p>
-            <div className="locked">
-              <div className="blur" aria-hidden>
-                <div className="grid2">
-                  {["Silhouette plan", "Your 8 colours", "Height & proportions", "Fabric & embroidery", "Jewellery & metal", "Makeup palette"].map((t) => (
-                    <div className="rose" key={t}><div className="label">{t}</div><div style={{ fontSize: 14 }}>Fitted bodice lehenga with flowing silhouette in shades of emerald and gold with fine zardozi…</div></div>
-                  ))}
-                </div>
-              </div>
-              <div className="over">
-                <div className="cinzel" style={{ fontSize: 16 }}>{FREE_PILOT ? "✨" : "🔒"} {s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Your looks"} + 10 sections</div>
-                <div className="muted">Silhouette · proportions for your height · 8 colours · fabrics · embroidery · dupatta · jewellery · makeup · checklist · PDF</div>
-              </div>
+          <div className="card step-anim">
+            <h2 style={{ textAlign: "center" }}>Your Style Report</h2>
+            <div className="included stagger">
+              {INCLUDED.map(([ic, t]) => (
+                <div className="inc" key={t}><span className="inc-icon"><Icon name={ic} size={22} /></span><span>{t}</span></div>
+              ))}
+              <div className="inc"><span className="inc-icon"><Icon name="calendar" size={22} /></span><span>{s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Event looks"}</span></div>
+              <div className="inc"><span className="inc-icon"><Icon name="pdf" size={22} /></span><span>PDF</span></div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
               {FREE_PILOT ? (
                 <div style={{ textAlign: "center" }}>
-                  <div className="price">Free</div>
-                  <div className="muted">during our pilot — complete report &amp; PDF, on us 💕</div>
+                  <div className="price-tag">Free during our pilot</div>
                 </div>
               ) : <div className="price">{formatPKR(PRICE_PKR)}</div>}
               {!FREE_PILOT && FOLLOWER_DISCOUNT_PKR > 0 && (
@@ -247,7 +256,7 @@ export default function Wizard() {
                   Following{INSTAGRAM_HANDLE ? ` @${INSTAGRAM_HANDLE.replace(/^@/, "")}` : " us on Instagram"}? Use the follower code from our Story for <b>{formatPKR(FOLLOWER_DISCOUNT_PKR)} off</b>.
                 </div>
               )}
-              <button className="btn btn-primary btn-big" onClick={() => { setCheckout(true); track("paywall_open"); }}>Generate my Style</button>
+              <button className="btn btn-primary btn-big shine" onClick={() => { setCheckout(true); track("paywall_open"); }}>Generate my Style</button>
             </div>
           </div>
           <FeedbackBox kind="result" />
@@ -267,7 +276,7 @@ export default function Wizard() {
         />
       )}
 
-      <p className="footer">Your photo never leaves your device. Measurements are saved only when you order, to create your report.</p>
+      <p className="footer"><Icon name="lock" size={13} /> Your photo never leaves your phone</p>
     </div>
   );
 }
@@ -316,7 +325,7 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
       <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={submit} aria-label="Checkout">
         <div className="between"><h2>{FREE_PILOT ? "Get your report" : "Unlock your report"}</h2><button type="button" className="btn" onClick={onClose} aria-label="Close">✕</button></div>
         {FREE_PILOT ? (
-          <div className="muted">Free during our pilot. Tell us where to reach you and your report opens straight away.</div>
+          <div className="muted">Free during our pilot — your report opens straight away.</div>
         ) : (
           <div>
             {amount < PRICE_PKR && <span className="strike">{formatPKR(PRICE_PKR)}</span>}

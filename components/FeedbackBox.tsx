@@ -6,14 +6,14 @@ type Kind = "result" | "report" | "contact";
 const COPY: Record<Kind, { title: string; sub: string; placeholder: string; button: string; thanks: string }> = {
   result: {
     title: "How was your experience?",
-    sub: "Tell us what you loved or what we can do better — it goes straight to our team.",
+    sub: "Tap a heart — a few words help too.",
     placeholder: "Your thoughts (optional)",
     button: "Send feedback",
     thanks: "Thank you so much for your feedback 💕",
   },
   report: {
     title: "How do you like your report?",
-    sub: "Your feedback helps us make every bride's report even better.",
+    sub: "Tap a heart — a few words help too.",
     placeholder: "What did you love? What could be better? (optional)",
     button: "Send feedback",
     thanks: "Thank you — we really appreciate it 💕",
@@ -70,8 +70,9 @@ export default function FeedbackBox({ kind, orderId }: { kind: Kind; orderId?: s
           ))}
         </div>
       )}
+      {(kind === "contact" || rating > 0) && <div className="stack step-anim">
       <label className="field"><span>{kind === "contact" ? "Message" : "Feedback"}</span>
-        <textarea rows={4} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={c.placeholder} required={kind === "contact"} />
+        <textarea rows={3} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={c.placeholder} required={kind === "contact"} />
       </label>
       <div className="grid2">
         <label className="field"><span>Your name (optional)</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
@@ -91,6 +92,7 @@ export default function FeedbackBox({ kind, orderId }: { kind: Kind; orderId?: s
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden value={website} onChange={(e) => setWebsite(e.target.value)} name="website" />
       {err && <div className="alert" role="alert">{err}</div>}
       <button className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : c.button}</button>
+      </div>}
     </form>
   );
 }
