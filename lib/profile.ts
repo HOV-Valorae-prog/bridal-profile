@@ -5,6 +5,10 @@ import { DEPTHS, isDeep, type Depth, type Undertone } from "./skin";
 export const EVENTS = ["Mehndi", "Mayun / Haldi", "Nikah", "Barat", "Walima", "Engagement", "Reception", "Dholki"] as const;
 export type EventName = (typeof EVENTS)[number];
 
+/** Free pilot: no payment, the report is generated straight away.
+ *  Set NEXT_PUBLIC_PAYWALL=on (and redeploy) to switch payments back on. */
+export const FREE_PILOT = process.env.NEXT_PUBLIC_PAYWALL !== "on";
+
 export const PRICE_PKR = Number(process.env.NEXT_PUBLIC_PRICE_PKR ?? 2500);
 export const FOLLOWER_DISCOUNT_PKR = Number(process.env.NEXT_PUBLIC_FOLLOWER_DISCOUNT_PKR ?? 1000);
 export const INSTAGRAM_HANDLE = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE ?? "";

@@ -8,7 +8,7 @@ import {
 } from "@/lib/body";
 import { GLOW, UNDERTONE_LINE, blendSkin } from "@/lib/skin";
 import {
-  EVENTS, FOLLOWER_DISCOUNT_PKR, INSTAGRAM_HANDLE, PRICE_PKR, formatPKR,
+  EVENTS, FREE_PILOT, FOLLOWER_DISCOUNT_PKR, INSTAGRAM_HANDLE, PRICE_PKR, formatPKR,
   type EventName, type ProfileInput,
 } from "@/lib/profile";
 import { makeShareCard, shareOrDownload } from "@/lib/sharecard";
@@ -221,7 +221,7 @@ export default function Wizard() {
 
           <div className="card">
             <h2>Your Personal Style Report</h2>
-            <p className="muted">Unlock your complete bridal styling plan — tailored to your silhouette, height, frame, skin tone and events:</p>
+            <p className="muted">{FREE_PILOT ? "Get" : "Unlock"} your complete bridal styling plan — tailored to your silhouette, height, frame, skin tone and events:</p>
             <div className="locked">
               <div className="blur" aria-hidden>
                 <div className="grid2">
@@ -231,13 +231,18 @@ export default function Wizard() {
                 </div>
               </div>
               <div className="over">
-                <div className="cinzel" style={{ fontSize: 18 }}>🔒 {s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Your looks"} + 10 sections</div>
+                <div className="cinzel" style={{ fontSize: 18 }}>{FREE_PILOT ? "✨" : "🔒"} {s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Your looks"} + 10 sections</div>
                 <div className="muted">Silhouette · proportions for your height · 8 colours · fabrics · embroidery · dupatta · jewellery · makeup · checklist · PDF</div>
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <div className="price">{formatPKR(PRICE_PKR)}</div>
-              {FOLLOWER_DISCOUNT_PKR > 0 && (
+              {FREE_PILOT ? (
+                <div style={{ textAlign: "center" }}>
+                  <div className="price">Free</div>
+                  <div className="muted">during our pilot — complete report &amp; PDF, on us 💕</div>
+                </div>
+              ) : <div className="price">{formatPKR(PRICE_PKR)}</div>}
+              {!FREE_PILOT && FOLLOWER_DISCOUNT_PKR > 0 && (
                 <div className="muted" style={{ textAlign: "center" }}>
                   Following{INSTAGRAM_HANDLE ? ` @${INSTAGRAM_HANDLE.replace(/^@/, "")}` : " us on Instagram"}? Use the follower code from our Story for <b>{formatPKR(FOLLOWER_DISCOUNT_PKR)} off</b>.
                 </div>
@@ -257,7 +262,7 @@ export default function Wizard() {
           onCreated={(id, token) => {
             localStorage.setItem("bp-last-order", JSON.stringify({ id, token }));
             track("order_created");
-            router.push(`/pay/${id}?k=${encodeURIComponent(token)}`);
+            router.push(`/${FREE_PILOT ? "r" : "pay"}/${id}?k=${encodeURIComponent(token)}`);
           }}
         />
       )}
@@ -309,23 +314,29 @@ function Checkout({ profile, onClose, onCreated }: { profile: ProfileInput; onCl
   return (
     <div className="modal-back" onClick={onClose}>
       <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={submit} aria-label="Checkout">
-        <div className="between"><h2>Unlock your report</h2><button type="button" className="btn" onClick={onClose} aria-label="Close">✕</button></div>
-        <div>
-          {amount < PRICE_PKR && <span className="strike">{formatPKR(PRICE_PKR)}</span>}
-          <span className="price">{formatPKR(amount)}</span>
-        </div>
+        <div className="between"><h2>{FREE_PILOT ? "Get your report" : "Unlock your report"}</h2><button type="button" className="btn" onClick={onClose} aria-label="Close">✕</button></div>
+        {FREE_PILOT ? (
+          <div className="muted">Free during our pilot. Tell us where to reach you and your report opens straight away.</div>
+        ) : (
+          <div>
+            {amount < PRICE_PKR && <span className="strike">{formatPKR(PRICE_PKR)}</span>}
+            <span className="price">{formatPKR(amount)}</span>
+          </div>
+        )}
         <label className="field"><span>Your name</span><input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
         <label className="field"><span>Email</span><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
         <label className="field"><span>WhatsApp number</span><input required type="tel" placeholder="03XX XXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" /></label>
-        <label className="field">
-          <span>Follower discount code (optional)</span>
-          <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-invalid={codeOk === false} />
-        </label>
+        {!FREE_PILOT && (
+          <label className="field">
+            <span>Follower discount code (optional)</span>
+            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} aria-invalid={codeOk === false} />
+          </label>
+        )}
         {codeOk === true && <div className="okbox">Follower discount applied — you save {formatPKR(PRICE_PKR - amount)} 💕</div>}
         {codeOk === false && <div className="alert">That code isn&apos;t valid.</div>}
         {err && <div className="alert" role="alert">{err}</div>}
-        <button className="btn btn-primary btn-big" disabled={busy}>{busy ? "Please wait…" : `Continue to payment · ${formatPKR(amount)}`}</button>
-        <p className="muted" style={{ textAlign: "center" }}>Pay by RAAST, JazzCash, Easypaisa or any bank app. Once confirmed, you download your report as a PDF right here.</p>
+        <button className="btn btn-primary btn-big" disabled={busy}>{busy ? (FREE_PILOT ? "Creating your report…" : "Please wait…") : FREE_PILOT ? "Generate my report" : `Continue to payment · ${formatPKR(amount)}`}</button>
+        <p className="muted" style={{ textAlign: "center" }}>{FREE_PILOT ? "Your report opens on the next screen, with a PDF to download." : "Pay by RAAST, JazzCash, Easypaisa or any bank app. Once confirmed, you download your report as a PDF right here."}</p>
       </form>
     </div>
   );

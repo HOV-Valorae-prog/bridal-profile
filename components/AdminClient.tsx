@@ -91,7 +91,7 @@ export default function AdminClient() {
                 <tr key={r.id}>
                   <td><b>{r.id}</b><br /><span className="muted">{new Date(r.createdAt).toLocaleString("en-PK")}</span><br />{r.status}</td>
                   <td>{r.name}{r.email && <><br /><a href={`mailto:${r.email}`}>{r.email}</a></>}{r.phone && <><br /><a href={`https://wa.me/${r.phone.replace(/^0/, "92").replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{r.phone}</a></>}</td>
-                  <td>{formatPKR(r.amount)}{r.discountCode && <><br /><span className="muted">code {r.discountCode}</span></>}</td>
+                  <td>{r.payMethod === "Free pilot" ? "Free pilot" : formatPKR(r.amount)}{r.discountCode && <><br /><span className="muted">code {r.discountCode}</span></>}</td>
                   <td>{r.txnRef ? <><b>{r.txnRef}</b><br />{r.payMethod} · {r.payerName}</> : <span className="muted">—</span>}{r.note && <><br /><span className="muted">{r.note}</span></>}</td>
                   <td>
                     {r.status === "submitted" || r.status === "rejected" || r.status === "awaiting_payment" ? (
