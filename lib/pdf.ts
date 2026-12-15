@@ -4,7 +4,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage, type RGB }
 import type { Report } from "./engine";
 
 const W = 595.28, H = 841.89, M = 48;
-const ROSE = hex("#a1474d"), INK = hex("#4a3b3b"), SOFT = hex("#6b5d5a"), LINE = hex("#e3dfda"), BG = hex("#f8f1ef");
+const ROSE = hex("#6f4230"), INK = hex("#2e1a22"), SOFT = hex("#8a4a2b"), LINE = hex("#e2ddd3"), BG = hex("#f2f0ea");
 
 function hex(h: string): RGB {
   const n = parseInt(h.replace("#", "").padEnd(6, "0").slice(0, 6), 16);

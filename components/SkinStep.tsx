@@ -170,7 +170,7 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
               <div className="swatch" style={{ background: result.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
               <div>
                 <div className="label">Your skin tone</div>
-                <div className="cinzel" style={{ fontSize: 20 }}>{GLOW[result.undertone]}</div>
+                <div className="cinzel" style={{ fontSize: 17 }}>{GLOW[result.undertone]}</div>
                 <div style={{ fontSize: 13 }}>{result.depth} · {result.undertone.toLowerCase()} undertone</div>
               </div>
             </div>

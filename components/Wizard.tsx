@@ -148,7 +148,7 @@ export default function Wizard() {
           {bodyKey ? (
             <div className="rose" aria-live="polite">
               <div className="label">Your silhouette</div>
-              <div className="cinzel" style={{ fontSize: 24 }}>{BODY_NAMES[bodyKey]}</div>
+              <div className="cinzel" style={{ fontSize: 19 }}>{BODY_NAMES[bodyKey]}</div>
               <div style={{ fontSize: 13, lineHeight: 1.55, color: "var(--soft)" }}>{BODY_SUMMARY[bodyKey]}</div>
             </div>
           ) : touched && m.bust && m.waist && m.hips ? (
@@ -197,11 +197,11 @@ export default function Wizard() {
         <>
           <div className="card" aria-live="polite">
             <div className="label">Your free result</div>
-            <h2 className="deco" style={{ fontSize: 26 }}>{BODY_SHORT[bodyKey]} Silhouette, {GLOW[skin.undertone]}</h2>
+            <h2 className="deco" style={{ fontSize: 21 }}>{BODY_SHORT[bodyKey]} Silhouette, {GLOW[skin.undertone]}</h2>
             <div className="grid2">
               <div className="rose">
                 <div className="label">Your silhouette</div>
-                <div className="cinzel" style={{ fontSize: 20 }}>{BODY_NAMES[bodyKey]}</div>
+                <div className="cinzel" style={{ fontSize: 17 }}>{BODY_NAMES[bodyKey]}</div>
                 <div style={{ fontSize: 13, lineHeight: 1.55 }}>{BODY_SUMMARY[bodyKey]}</div>
               </div>
               <div className="rose">
@@ -209,7 +209,7 @@ export default function Wizard() {
                   <div className="swatch" style={{ background: skin.hex, width: 64, height: 64, border: "4px solid #fff", flex: "none" }} />
                   <div>
                     <div className="label">Your skin tone</div>
-                    <div className="cinzel" style={{ fontSize: 18 }}>{GLOW[skin.undertone]}</div>
+                    <div className="cinzel" style={{ fontSize: 16 }}>{GLOW[skin.undertone]}</div>
                     <div style={{ fontSize: 13 }}>{skin.depth} · {skin.undertone.toLowerCase()} undertone</div>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function Wizard() {
                 </div>
               </div>
               <div className="over">
-                <div className="cinzel" style={{ fontSize: 18 }}>{FREE_PILOT ? "✨" : "🔒"} {s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Your looks"} + 10 sections</div>
+                <div className="cinzel" style={{ fontSize: 16 }}>{FREE_PILOT ? "✨" : "🔒"} {s.events.length ? `${s.events.length} event look${s.events.length > 1 ? "s" : ""}` : "Your looks"} + 10 sections</div>
                 <div className="muted">Silhouette · proportions for your height · 8 colours · fabrics · embroidery · dupatta · jewellery · makeup · checklist · PDF</div>
               </div>
             </div>

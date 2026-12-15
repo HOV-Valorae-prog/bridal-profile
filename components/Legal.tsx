@@ -5,7 +5,7 @@ export default function Legal({ title, children }: { title: string; children: Re
   return (
     <div className="wrap">
       <Link className="muted" href="/">← Back to the calculator</Link>
-      <h1 style={{ fontSize: "clamp(28px,6vw,40px)" }}>{title}</h1>
+      <h1>{title}</h1>
       <div className="card legal">
         <p className="muted">{BUSINESS_NAME} · Last updated {POLICY_UPDATED}</p>
         {children}

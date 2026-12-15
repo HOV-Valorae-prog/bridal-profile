@@ -56,7 +56,7 @@ export default function FeedbackAdmin({ pw, onAuthFail }: { pw: string; onAuthFa
               <button className="btn" onClick={() => del(r.id)}>Delete</button>
             </div>
           </div>
-          {r.rating && <div style={{ color: "#a1474d", fontSize: 20 }} aria-label={`${r.rating} out of 5`}>{"♥".repeat(r.rating)}<span style={{ color: "#dccfcb" }}>{"♥".repeat(5 - r.rating)}</span></div>}
+          {r.rating && <div style={{ color: "#6f4230", fontSize: 18 }} aria-label={`${r.rating} out of 5`}>{"♥".repeat(r.rating)}<span style={{ color: "#ddd4c8" }}>{"♥".repeat(5 - r.rating)}</span></div>}
           {r.message && <p style={{ margin: 0, whiteSpace: "pre-line" }}>{r.message}</p>}
           <div className="muted">
             {r.name || "Anonymous"}{r.org && <> · {r.org}</>}

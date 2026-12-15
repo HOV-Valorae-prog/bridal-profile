@@ -33,23 +33,23 @@ export async function makeShareCard(opts: {
   const body = fontVar("--f-body", "Georgia");
 
   const g = x.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, "#f6ecec"); g.addColorStop(1, "#e9dcd6");
+  g.addColorStop(0, "#f5f3ed"); g.addColorStop(1, "#ebe6dc");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
 
-  x.strokeStyle = "#a1474d"; x.lineWidth = 4;
+  x.strokeStyle = "#6f4230"; x.lineWidth = 4;
   x.strokeRect(60, 60, W - 120, H - 120);
   x.lineWidth = 1.5; x.strokeRect(80, 80, W - 160, H - 160);
 
   x.textAlign = "center";
-  x.fillStyle = "#6b4348";
+  x.fillStyle = "#a0522d";
   x.font = `600 36px ${cin}`;
   x.fillText("MY BRIDAL PROFILE", W / 2, 260);
 
-  x.fillStyle = "#4a3b3b";
+  x.fillStyle = "#2e1a22";
   x.font = `700 92px ${deco}`;
   let y = wrap(x, `${opts.silhouette} Silhouette`, W / 2, 470, 860, 110);
   x.font = `700 72px ${deco}`;
-  x.fillStyle = "#a1474d";
+  x.fillStyle = "#6f4230";
   y = wrap(x, opts.glow, W / 2, y + 10, 860, 90);
 
   // skin swatch
@@ -59,18 +59,18 @@ export async function makeShareCard(opts: {
   x.beginPath(); x.arc(W / 2, cy, 134, 0, Math.PI * 2);
   x.fillStyle = opts.skinHex; x.fill();
 
-  x.fillStyle = "#4a3b3b";
+  x.fillStyle = "#2e1a22";
   x.font = `600 48px ${cin}`;
   x.fillText(opts.depth, W / 2, cy + 260);
   x.font = `400 44px ${body}`;
-  x.fillStyle = "#5e514e";
+  x.fillStyle = "#6e4a3a";
   wrap(x, "Discover your bridal silhouette, your glow & your perfect colours", W / 2, cy + 360, 820, 62);
 
-  x.fillStyle = "#a1474d";
+  x.fillStyle = "#6f4230";
   x.font = `600 46px ${cin}`;
   if (opts.handle) x.fillText("@" + opts.handle.replace(/^@/, ""), W / 2, H - 260);
   x.font = `400 36px ${body}`;
-  x.fillStyle = "#6b5d5a";
+  x.fillStyle = "#8a4a2b";
   x.fillText(opts.site.replace(/^https?:\/\//, ""), W / 2, H - 190);
 
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("canvas"))), "image/png"));

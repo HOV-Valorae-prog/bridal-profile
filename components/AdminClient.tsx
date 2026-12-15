@@ -64,7 +64,7 @@ export default function AdminClient() {
   if (!authed) {
     return (
       <div className="wrap" style={{ maxWidth: 420 }}>
-        <h1 style={{ fontSize: 30 }}>Admin</h1>
+        <h1 style={{ fontSize: 24 }}>Admin</h1>
         <form className="card" onSubmit={(e) => { e.preventDefault(); load(pw, tab); }}>
           <label className="field"><span>Password</span><input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" /></label>
           {msg && <div className="alert">{msg}</div>}
@@ -77,7 +77,7 @@ export default function AdminClient() {
   const total = rows.filter((r) => r.status === "paid").reduce((a, r) => a + r.amount, 0);
   return (
     <div className="wrap" style={{ maxWidth: 1100 }}>
-      <div className="between"><h1 style={{ fontSize: 30 }}>{tab === "feedback" ? "Feedback" : "Orders"}</h1>{tab !== "feedback" && <button className="btn" onClick={() => load()}>Refresh</button>}</div>
+      <div className="between"><h1 style={{ fontSize: 24 }}>{tab === "feedback" ? "Feedback" : "Orders"}</h1>{tab !== "feedback" && <button className="btn" onClick={() => load()}>Refresh</button>}</div>
       <div className="row">{TABS.map((t) => <button key={t.k} className="chip" aria-pressed={tab === t.k} onClick={() => { setTab(t.k); setMsg(""); }}>{t.t}</button>)}</div>
       {tab === "feedback" ? <FeedbackAdmin pw={pw} onAuthFail={logout} /> : <>
       {msg && <div className="okbox">{msg}</div>}

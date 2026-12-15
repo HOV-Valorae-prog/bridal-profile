@@ -65,12 +65,12 @@ export default function PayClient({ id, token }: { id: string; token: string }) 
 
   return (
     <div className="wrap">
-      <h1 style={{ fontSize: "clamp(26px,5vw,36px)" }}>Almost there, {o.name.split(" ")[0]}</h1>
+      <h1>Almost there, {o.name.split(" ")[0]}</h1>
       <div className="card">
         <div className="between">
           <div>
             <div className="label">Order reference</div>
-            <div className="cinzel" style={{ fontSize: 20 }}>{o.id}</div>
+            <div className="cinzel" style={{ fontSize: 17 }}>{o.id}</div>
           </div>
           <div style={{ textAlign: "right" }}>
             <div className="label">Amount</div>
