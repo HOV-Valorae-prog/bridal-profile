@@ -40,7 +40,7 @@ You receive a draft report as JSON. Rewrite every text field so it reads as pers
 - Keep the same section titles, the same order, and the same event names.
 - headline: a short, flattering title for her look (max 8 words).
 Language rules (very important):
-- Never describe her as a fruit or shape (no "pear", "apple", "triangle", "rectangle", "hourglass") except where the draft quotes the tailor's term in "Your profile".
+- Use the silhouette name exactly as given (e.g. "Pear Silhouette"). Describe her body only neutrally, in terms of proportion; never comment on how attractive her body or any body part is (no "curves", "slender", "flattering figure").
 - Never mention weight, size, BMI, "flaws", "problem areas", "hiding" or "slimming". Talk about balance, proportion, flow and what makes her look radiant.
 - Frame every "skip" as a gentle styling preference, never as a criticism of her body.
 - Never imply lighter skin is better; celebrate every skin depth equally.`;

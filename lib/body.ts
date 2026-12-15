@@ -1,46 +1,45 @@
 // Silhouette classification. Shared by the browser (live preview) and the
 // server (which re-computes it, so the paid report never trusts the client).
 //
-// Language rule: we never call a bride a fruit or a shape. Each silhouette
-// has a flattering name; the designer's term appears only in the paid report
-// (so she can use it with her tailor).
+// Language rule: use the standard silhouette names a tailor uses, described
+// neutrally in terms of proportion and clothing — never judging or objectifying.
 
 export type Unit = "in" | "cm";
 export type WeightUnit = "kg" | "lb";
 export type BodyKey = "hourglass" | "pear" | "apple" | "rectangle" | "inverted";
 
 export const BODY_NAMES: Record<BodyKey, string> = {
-  hourglass: "The Balanced Silhouette",
-  pear: "The Graceful Silhouette",
-  apple: "The Elegant Silhouette",
-  rectangle: "The Statuesque Silhouette",
-  inverted: "The Poised Silhouette",
+  hourglass: "Hourglass Silhouette",
+  pear: "Pear Silhouette",
+  apple: "Apple Silhouette",
+  rectangle: "Rectangle Silhouette",
+  inverted: "Inverted Triangle Silhouette",
 };
 
-/** Short name without "The", for headlines. */
+/** Short name, for headlines. */
 export const BODY_SHORT: Record<BodyKey, string> = {
-  hourglass: "Balanced",
-  pear: "Graceful",
-  apple: "Elegant",
-  rectangle: "Statuesque",
-  inverted: "Poised",
+  hourglass: "Hourglass",
+  pear: "Pear",
+  apple: "Apple",
+  rectangle: "Rectangle",
+  inverted: "Inverted Triangle",
 };
 
-/** The industry term — shown only inside the paid report, for her tailor. */
+/** Alternative names tailors also use. */
 export const DESIGNER_TERM: Record<BodyKey, string> = {
   hourglass: "hourglass",
-  pear: "pear / triangle",
-  apple: "apple / round",
-  rectangle: "rectangle / straight",
+  pear: "pear or triangle",
+  apple: "apple or round",
+  rectangle: "rectangle or straight",
   inverted: "inverted triangle",
 };
 
 export const BODY_SUMMARY: Record<BodyKey, string> = {
-  hourglass: "Your bust and hips are beautifully in proportion, with a naturally defined waist.",
-  pear: "You have a softly defined waist and lovely curves through the hips, with delicate shoulders.",
-  apple: "You have a gracious upper body, often with slender arms and legs — long, flowing lines look stunning on you.",
-  rectangle: "Your shoulders, waist and hips flow in a sleek, even line — a frame that carries volume and layers beautifully.",
-  inverted: "You have beautifully defined shoulders and slender hips — a naturally confident, upright frame.",
+  hourglass: "Bust and hips are similar in width, with a defined waist. Fitted cuts that follow the waist suit you.",
+  pear: "Hips are wider than the shoulders. Detail on the choli and a flowing A-line skirt balance your look.",
+  apple: "Your frame is fuller through the middle. Long, vertical lines and empire cuts suit you.",
+  rectangle: "Shoulders, waist and hips are close in width. Layers, peplums and texture add shape.",
+  inverted: "Shoulders are broader than the hips. Volume in the skirt and simple necklines balance your look.",
 };
 
 export interface Measurements {

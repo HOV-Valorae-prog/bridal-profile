@@ -1,29 +1,31 @@
 import Link from "next/link";
 import Legal from "@/components/Legal";
 import { BUSINESS_NAME } from "@/lib/business";
+import { FREE_PILOT } from "@/lib/profile";
 
 export const metadata = { title: `Refund policy — ${BUSINESS_NAME}` };
 
 export default function Refund() {
   return (
     <Legal title="Refund policy">
-      <p>Your Personal Style Report is a digital product, created for you and delivered instantly as an on-screen report and a downloadable PDF as soon as your payment is confirmed.</p>
-      <h2>When you can get a refund</h2>
+      {FREE_PILOT && <p><b>Pilot period:</b> reports are currently free. No payment is taken, so no refund applies. The terms below apply once paid reports begin.</p>}
+      <p>The Personal Style Report is a personalised digital product, delivered as an on-screen report and a downloadable PDF once payment is confirmed.</p>
+      <h2>Eligible refunds</h2>
       <ul>
-        <li><b>Report not delivered:</b> if you paid but your report did not unlock within 24 hours, you get a full refund (or we deliver it right away — your choice).</li>
-        <li><b>Charged twice:</b> if you were charged more than once for the same order, the extra payment is refunded in full.</li>
-        <li><b>Technical problem:</b> if your report or PDF can&apos;t be opened or is incomplete and we can&apos;t fix it, you get a full refund.</li>
+        <li><b>Report not delivered:</b> if your report is not unlocked within 24 hours of payment, you receive a full refund or immediate delivery, at your choice.</li>
+        <li><b>Duplicate charge:</b> any extra payment for the same order is refunded in full.</li>
+        <li><b>Technical fault:</b> if your report or PDF cannot be opened or is incomplete and the fault is not resolved, you receive a full refund.</li>
       </ul>
-      <h2>When refunds don&apos;t apply</h2>
+      <h2>Non-refundable</h2>
       <ul>
-        <li>Once your report has been delivered and opened or downloaded, we can&apos;t refund it for a change of mind, because it is a personalised digital product.</li>
-        <li>Results depend on the measurements and photo you provide. If something was entered incorrectly, contact us and we&apos;ll help — we can usually regenerate your report.</li>
+        <li>A delivered report that has been opened or downloaded is not refundable for a change of mind, as it is created for you personally.</li>
+        <li>Results are based on the measurements and photo you provide. If any detail was entered incorrectly, contact us and we will regenerate your report.</li>
       </ul>
-      <h2>How to ask for a refund</h2>
-      <p>Contact us within 7 days of your payment through our <Link href="/contact">contact page</Link>, with your order reference (BP-…) and the email or WhatsApp number you used.</p>
-      <p>Approved refunds go back to your original payment method (card, wallet or bank account) within 7–10 working days. The exact timing depends on your bank or wallet provider.</p>
-      <h2>Discounts</h2>
-      <p>Follower discount codes apply only at checkout and can&apos;t be added to an order after payment or exchanged for cash.</p>
+      <h2>How to request a refund</h2>
+      <p>Submit your request within 7 days of payment through the <Link href="/contact">contact page</Link>, with your order reference (BP-…) and the email or WhatsApp number used.</p>
+      <p>Approved refunds are returned to the original payment method (card, wallet or bank account) within 7–10 working days, subject to your bank or wallet provider.</p>
+      <h2>Discount codes</h2>
+      <p>Follower discount codes apply at checkout only. They cannot be added after payment or exchanged for cash.</p>
     </Legal>
   );
 }

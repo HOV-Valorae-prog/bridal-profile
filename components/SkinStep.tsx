@@ -137,7 +137,7 @@ export default function SkinStep({ value, onChange }: { value: SkinState; onChan
   return (
     <div className="card">
       <div className="step-head"><span className="badge">2</span><h2>Your Glow</h2></div>
-      <p className="tip"><Icon name="lock" size={16} /> A photo of your inner wrist · stays on your phone</p>
+      <p className="tip"><Icon name="hand" size={16} /> A photo of your inner wrist</p>
 
       {inApp && (
         <div className="banner">

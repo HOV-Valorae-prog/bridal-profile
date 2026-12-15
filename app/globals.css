@@ -165,21 +165,8 @@ h2 svg { color: var(--mocha); flex: none; }
 .stagger > *:nth-child(9) { animation-delay: .45s } .stagger > *:nth-child(10) { animation-delay: .5s }
 .stagger > *:nth-child(n+11) { animation-delay: .55s }
 
-/* step 1: figure + fields */
-.measure { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; }
-.measure-fields { display: flex; flex-direction: column; gap: 12px; }
-.measure-fields .field input { min-height: 46px; }
-.figure { width: 100%; height: auto; overflow: visible; }
-.fig-body { fill: var(--rose); stroke: var(--mocha); stroke-width: 1.4; }
-.fig-stand { stroke: #b9ab9b; stroke-width: 1.6; stroke-linecap: round; }
-.fig-line ellipse { fill: none; stroke: #c9b8a6; stroke-width: 1.1; stroke-dasharray: 3 3; transition: stroke .3s; }
-.fig-line line { stroke: #c9b8a6; stroke-width: 1.1; stroke-dasharray: 3 3; }
-.fig-line text { font-family: var(--f-cinzel), Georgia, serif; font-size: 9px; letter-spacing: .6px; fill: #a89584; transition: fill .3s; }
-.fig-line.h text { text-anchor: middle; }
-.fig-line.on ellipse, .fig-line.on line { stroke: var(--sienna); stroke-width: 2; stroke-dasharray: none; animation: dash 1s ease; }
-.fig-line.on text { fill: var(--sienna); font-weight: 600; }
-@keyframes dash { from { opacity: .2; } }
-@media (max-width: 380px) { .measure { grid-template-columns: 108px 1fr; gap: 12px; } }
+/* step 1: fields */
+.measure-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .weight-row { display: flex; align-items: flex-end; gap: 12px; }
 .weight-row .seg { margin-bottom: 4px; }
 .reveal { display: flex; align-items: center; gap: 14px; background: var(--rose); border-radius: 14px; padding: 16px 18px; animation: fadeUp .5s ease both; }
@@ -249,7 +236,6 @@ details.fold[open] > :not(summary) { animation: fadeUp .4s ease both; }
 @media print { body::before { display: none; } .acc details p { padding-left: 0; } }
 .between .step-head { border-bottom: 0; padding-bottom: 0; }
 .card > .between:first-child { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.measure { grid-template-columns: 150px 1fr; }
 .included { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 380px) { .included { grid-template-columns: repeat(3, 1fr); } }
 .hero .lead { letter-spacing: 3px; }

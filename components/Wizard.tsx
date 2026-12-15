@@ -13,7 +13,6 @@ import {
 } from "@/lib/profile";
 import { makeShareCard, shareOrDownload } from "@/lib/sharecard";
 import FeedbackBox from "./FeedbackBox";
-import Figure from "./Figure";
 import Icon, { EVENT_ICON } from "./Icons";
 import SkinStep, { type SkinState } from "./SkinStep";
 
@@ -40,7 +39,6 @@ export default function Wizard() {
   const [s, setS] = useState<Saved>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [focus, setFocus] = useState<"height" | "bust" | "waist" | "hips" | null>(null);
   const [checkout, setCheckout] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [lastOrder, setLastOrder] = useState<{ id: string; token: string } | null>(null);
@@ -133,9 +131,7 @@ export default function Wizard() {
               <button aria-pressed={s.raw.unit === "cm"} onClick={() => switchUnit("cm")}>cm</button>
             </div>
           </div>
-          <div className="measure">
-            <Figure bust={m.bust} waist={m.waist} hips={m.hips} focus={focus} />
-            <div className="measure-fields">
+          <div className="measure-fields">
             {(["height", "bust", "waist", "hips"] as const).map((k) => (
               <label className="field" key={k}>
                 <span>{k[0].toUpperCase() + k.slice(1)} ({s.raw.unit})</span>
@@ -144,18 +140,16 @@ export default function Wizard() {
                   placeholder={k === "height" ? (s.raw.unit === "in" ? "e.g. 63 (5'3\")" : "e.g. 160") : "0"}
                   value={s.raw[k]}
                   onChange={(e) => setRaw(k, e.target.value)}
-                  onFocus={() => setFocus(k)}
-                  onBlur={() => { setTouched(true); setFocus(null); }}
+                  onBlur={() => setTouched(true)}
                 />
               </label>
             ))}
-            </div>
           </div>
           <p className="tip"><Icon name="ruler" size={18} /> Tape level &amp; snug, over light clothing</p>
           <div className="weight-row">
             <label className="field" style={{ flex: 1 }}>
               <span>Weight <small className="pill"><Icon name="lock" size={12} /> optional · private</small></span>
-              <input type="number" inputMode="decimal" min="0" step="0.1" placeholder={s.raw.weightUnit}
+              <input type="number" inputMode="decimal" min="0" step="0.1"
                 value={s.raw.weight} onChange={(e) => setRaw("weight", e.target.value)} onBlur={() => setTouched(true)} />
             </label>
             <div className="seg">
@@ -276,7 +270,6 @@ export default function Wizard() {
         />
       )}
 
-      <p className="footer"><Icon name="lock" size={13} /> Your photo never leaves your phone</p>
     </div>
   );
 }

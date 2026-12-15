@@ -22,17 +22,17 @@ export interface Report {
 
 const BODY: Record<BodyKey, { why: string; outfit: string; neck: string; fabric: string; dupatta: string; skip: string; work: string; blouse: string }> = {
   hourglass: {
-    why: "Your bust and hips are beautifully in proportion, with a naturally defined waist. Styles that follow your natural lines will look effortless on you.",
+    why: "Your bust and hips are similar in width, with a defined waist. Cuts that follow your waistline work best for you.",
     outfit: "Fitted-bodice lehenga with a fit-and-flare or mermaid skirt, or a nipped-waist anarkali / peshwas",
     neck: "Sweetheart, V-neck or square neckline",
     fabric: "Raw silk, velvet, satin-silk and fine zardozi on net",
     dupatta: "A light single-shoulder drape that keeps your waistline visible",
-    skip: "Boxy cuts and very full, layered skirts that hide your lovely waist",
+    skip: "Boxy cuts and very full, layered skirts that lose the waistline",
     work: "Spread embroidery evenly so your waist stays the focal point; an embellished waistband frames it beautifully.",
     blouse: "Choli ending at the natural waist, fitted through the bust",
   },
   pear: {
-    why: "You have a softly defined waist and lovely curves through the hips, with delicate shoulders. Drawing the eye up to your face and shoulders, while the skirt flows freely, creates a beautifully balanced look.",
+    why: "Your hips are wider than your shoulders. Detail on the choli and neckline, with a skirt that flows freely, gives a balanced look.",
     outfit: "A-line lehenga with a flowing skirt and a richly embroidered, structured choli",
     neck: "Boat, off-shoulder or a richly worked neckline that frames your shoulders",
     fabric: "Georgette, crepe-silk or soft organza for the skirt, with the richer work on the choli",
@@ -42,7 +42,7 @@ const BODY: Record<BodyKey, { why: string; outfit: string; neck: string; fabric:
     blouse: "Structured choli with detailed shoulders or statement sleeves",
   },
   apple: {
-    why: "You have a gracious upper body, often with slender arms and legs. Long, flowing vertical lines and beautiful necklines are your signature — they look stunning on you.",
+    why: "Your frame is fuller through the middle. Long, vertical lines, empire cuts and open necklines are your strongest choices.",
     outfit: "Floor-length anarkali or peshwas with an empire line, or a flowing lehenga with a longer choli or short kurti",
     neck: "Deep V or U neckline to create a long, elegant line",
     fabric: "Chiffon, georgette, soft crepe and lightweight banarasi that drape gracefully",
@@ -52,17 +52,17 @@ const BODY: Record<BodyKey, { why: string; outfit: string; neck: string; fabric:
     blouse: "Longer choli or short kurti that flows past the waist",
   },
   rectangle: {
-    why: "Your shoulders, waist and hips flow in a sleek, even line — a model-like frame that carries volume, layers and texture beautifully.",
+    why: "Your shoulders, waist and hips are close in width. Your frame carries volume, layers and texture well.",
     outfit: "Layered or tiered lehenga, a peplum choli, or a voluminous can-can skirt",
     neck: "Sweetheart, halter or structured neckline",
     fabric: "Organza, tissue, brocade and layered net",
     dupatta: "A pleated drape across the body for dimension",
     skip: "Straight column cuts with no detail at the waist",
-    work: "Add dimension with layered borders, scalloped hems and embroidery at the bust and hips to create soft curves.",
+    work: "Add dimension with layered borders, scalloped hems and embroidery placed to define the waist.",
     blouse: "Peplum or belted choli that shapes the waist",
   },
   inverted: {
-    why: "You have beautifully defined shoulders and slender hips — a naturally poised frame. Adding flow and volume below the waist creates a gorgeous balance.",
+    why: "Your shoulders are broader than your hips. Flow and volume below the waist balance your look.",
     outfit: "Full-flare lehenga or gharara with volume at the hips and a clean, elegant choli",
     neck: "Simple V or scoop neckline",
     fabric: "Banarasi, brocade or raw silk for the skirt, with a light chiffon or net choli",
@@ -88,17 +88,17 @@ const HEIGHT: Record<BodyKey, Record<HeightBand, string>> = {
   apple: {
     petite: "A floor-length anarkali in one colour (or close shades) creates a long, unbroken line. Choose fine motifs and a slim vertical border, and skip very full ghera that can overwhelm your frame.",
     average: "An empire-line anarkali or a lehenga with a longer choli works beautifully; vertical panels and a deep neckline add elegant length.",
-    tall: "A long jacket-style peshwas, front-open kurta over a lehenga, or a cape choli looks stunning on your tall frame.",
+    tall: "A long jacket-style peshwas, front-open kurta over a lehenga, or a cape choli suits your height.",
   },
   rectangle: {
     petite: "Use one or two soft tiers rather than many, a peplum that ends at the hip bone, and medium motifs. A slightly cropped choli with a high-waisted skirt adds height.",
-    average: "Layered or tiered skirts and a peplum or belted choli add gorgeous curves; medium-to-large motifs suit you.",
+    average: "Layered or tiered skirts and a peplum or belted choli add shape; medium-to-large motifs suit you.",
     tall: "You can carry maximum volume — multi-tiered lehengas, heavy can-can, long trails and bold, large-scale motifs.",
   },
   inverted: {
     petite: "Choose an A-line flare over a very heavy gharara, keep the choli minimal, and place the skirt work low (at the hem). A choli and skirt in the same shade lengthens your frame.",
     average: "A full-flare lehenga or gharara with a clean choli is ideal; let the skirt carry the drama.",
-    tall: "A dramatic gharara or a lehenga with a very wide ghera and a long trail looks magnificent on you.",
+    tall: "A dramatic gharara or a lehenga with a very wide ghera and a long trail suits your height.",
   },
 };
 
@@ -106,9 +106,9 @@ const HEIGHT: Record<BodyKey, Record<HeightBand, string>> = {
 // motif scale and volume for the same silhouette.
 const FRAME: Record<BodyKey, Record<Exclude<Build, "unknown">, string>> = {
   hourglass: {
-    slender: "On your slender frame, structured fabrics like raw silk and tissue add lovely shape; a corset-style choli enhances your waist.",
+    slender: "On a lighter frame, structured fabrics like raw silk and tissue add shape; a corset-style choli defines the waist.",
     medium: "Most fabrics suit you — let the fit at the waist do the work.",
-    full: "Fluid, medium-weight fabrics (crepe-silk, georgette, soft velvet) that skim your curves will look more luxurious than stiff, heavy ones; a well-tailored, structured choli gives beautiful support.",
+    full: "Fluid, medium-weight fabrics (crepe-silk, georgette, soft velvet) drape better than stiff, heavy ones; a well-tailored, structured choli gives good support.",
   },
   pear: {
     slender: "You can add a little more flare and a can-can layer to the skirt for a romantic shape.",
@@ -118,7 +118,7 @@ const FRAME: Record<BodyKey, Record<Exclude<Build, "unknown">, string>> = {
   apple: {
     slender: "You can wear a little more structure through the bodice and some flare below the bust.",
     medium: "Soft structure through the bodice and fluid fabric below works beautifully.",
-    full: "Soft, fluid fabrics with a gentle structure at the bust and a smooth (not gathered) fall from under the bust will look most elegant; long sheer sleeves are a lovely choice.",
+    full: "Soft, fluid fabrics with a gentle structure at the bust and a smooth (not gathered) fall from under the bust will look most elegant; long sheer sleeves work well.",
   },
   rectangle: {
     slender: "Volume is your friend — layers of organza, tissue and net and stiffer brocades all look wonderful.",
@@ -126,7 +126,7 @@ const FRAME: Record<BodyKey, Record<Exclude<Build, "unknown">, string>> = {
     full: "Choose a peplum or angrakha-style wrap choli for definition, and soft layers rather than very stiff can-can.",
   },
   inverted: {
-    slender: "Fuller, stiffer skirts in brocade or tissue balance your shoulders beautifully.",
+    slender: "Fuller, stiffer skirts in brocade or tissue balance your shoulders.",
     medium: "A full skirt in medium-weight silk or banarasi creates perfect balance.",
     full: "A flowing gharara or soft A-line in medium-weight silk, with a clean V-neck choli in a fluid fabric, looks elegant and balanced.",
   },
@@ -228,7 +228,7 @@ export function buildReport(p: CleanProfile): Report {
   const sections: Section[] = [
     {
       title: "Your profile",
-      text: `Silhouette: ${name}. ${body.why}\nHeight: ${heightText(p.measurements)}.\nSkin: ${p.skin.depth}, ${GLOW[u].toLowerCase()} (${u.toLowerCase()} undertone). ${UNDERTONE_LINE[u]}\nStyled for: ${events.join(", ")}.\nFor your designer: tailors often call this silhouette “${DESIGNER_TERM[p.bodyKey]}”.`,
+      text: `Silhouette: ${name}. ${body.why}\nHeight: ${heightText(p.measurements)}.\nSkin: ${p.skin.depth}, ${GLOW[u].toLowerCase()} (${u.toLowerCase()} undertone). ${UNDERTONE_LINE[u]}\nStyled for: ${events.join(", ")}.\nTailors may also call this “${DESIGNER_TERM[p.bodyKey]}”.`,
     },
     {
       title: "Your silhouette plan",
