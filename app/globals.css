@@ -97,3 +97,18 @@ table.adm td, table.adm th { border-bottom: 1px solid #e3dfda; padding: 8px 6px;
 .legal ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 8px 16px 40px; font-size: 13px; }
 .site-footer a { color: var(--muted); }
+
+/* feedback consent + testimonial carousel */
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: #a1474d; flex: none; }
+.tm { padding: 28px 0 8px; overflow: hidden; }
+.tm-title { text-align: center; font-family: var(--f-cinzel), serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.tm-viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.tm-track { display: flex; gap: 16px; width: max-content; animation: tm-scroll linear infinite; padding: 4px 0 8px; }
+.tm-viewport:hover .tm-track, .tm-viewport:focus-within .tm-track { animation-play-state: paused; }
+.tm-card { margin: 0; width: 300px; flex: none; background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(74,59,59,.08); display: flex; flex-direction: column; gap: 8px; }
+.tm-hearts { color: #a1474d; font-size: 15px; letter-spacing: 2px; }
+.tm-card blockquote { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.tm-card figcaption { font-size: 13px; color: var(--muted); }
+@keyframes tm-scroll { to { transform: translateX(calc(-50% - 8px)); } }
+@media (prefers-reduced-motion: reduce) { .tm-track { animation: none; overflow-x: auto; } }

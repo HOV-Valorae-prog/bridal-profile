@@ -34,6 +34,7 @@ export default function FeedbackBox({ kind, orderId }: { kind: Kind; orderId?: s
   const [name, setName] = useState("");
   const [reply, setReply] = useState("");
   const [order, setOrder] = useState(orderId ?? "");
+  const [share, setShare] = useState(true);
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -47,7 +48,7 @@ export default function FeedbackBox({ kind, orderId }: { kind: Kind; orderId?: s
     setBusy(true);
     const r = await fetch("/api/feedback", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind, rating: rating || null, message, name, reply, orderId: order.trim().toUpperCase() || undefined, website }),
+      body: JSON.stringify({ kind, rating: rating || null, message, name, reply, orderId: order.trim().toUpperCase() || undefined, share: kind !== "contact" && share, website }),
     }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     setBusy(false);
@@ -80,6 +81,12 @@ export default function FeedbackBox({ kind, orderId }: { kind: Kind; orderId?: s
       </div>
       {kind === "contact" && (
         <label className="field"><span>Order reference (if you have one)</span><input value={order} placeholder="BP-XXXXXX" onChange={(e) => setOrder(e.target.value)} /></label>
+      )}
+      {kind !== "contact" && (
+        <label className="consent">
+          <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
+          <span>You may share my words on this site (first name only)</span>
+        </label>
       )}
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden value={website} onChange={(e) => setWebsite(e.target.value)} name="website" />
       {err && <div className="alert" role="alert">{err}</div>}

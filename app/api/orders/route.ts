@@ -9,7 +9,7 @@ import { saveOrder, type Order } from "@/lib/store";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
-// Free pilot: limit report generation to 6 per visitor per hour.
+// Free pilot: limit report generation to 3 per visitor per hour.
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
@@ -17,7 +17,7 @@ function limited(ip: string) {
   list.push(now);
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
-  return list.length > 6;
+  return list.length > 3;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
