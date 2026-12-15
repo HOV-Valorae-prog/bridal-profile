@@ -19,10 +19,10 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
     <div className="wrap">
       <div className="card">
         <div className="label">Prepared for {o.name} · {o.id}</div>
-        <h1>{r.headline}</h1>
-        <div className="row">
-          <div className="swatch" style={{ background: r.skinHex, width: 64, height: 64, border: "4px solid #fff" }} />
-          <div>
+        <h1 style={{ fontSize: "clamp(22px, 5.2vw, 28px)" }}>{r.headline}</h1>
+        <div className="row" style={{ flexWrap: "nowrap", gap: 16 }}>
+          <div className="swatch" style={{ background: r.skinHex, width: 56, height: 56, border: "4px solid #fff", flex: "none" }} />
+          <div style={{ minWidth: 0 }}>
             <div className="cinzel" style={{ fontSize: 16 }}>{r.bodyName}</div>
             <div className="muted">{r.depth} · {r.undertone} undertone</div>
           </div>

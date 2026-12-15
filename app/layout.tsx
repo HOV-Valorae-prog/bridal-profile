@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
-const deco = Cinzel_Decorative({ subsets: ["latin"], weight: "700", variable: "--f-deco" });
-const cinzel = Cinzel({ subsets: ["latin"], weight: "600", variable: "--f-cinzel" });
-const play = Playfair_Display({ subsets: ["latin"], weight: ["400", "600"], variable: "--f-body" });
+const deco = Cinzel_Decorative({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-deco" });
+const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-cinzel" });
+const play = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-body" });
 
 export const metadata: Metadata = {
   title: "Your Bridal Profile — personalised South Asian bridal styling",

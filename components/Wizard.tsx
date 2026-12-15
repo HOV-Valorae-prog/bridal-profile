@@ -122,7 +122,7 @@ export default function Wizard() {
           <div className="grid">
             {(["height", "bust", "waist", "hips"] as const).map((k) => (
               <label className="field" key={k}>
-                <span>{k} ({s.raw.unit})</span>
+                <span>{k[0].toUpperCase() + k.slice(1)} ({s.raw.unit})</span>
                 <input
                   type="number" inputMode="decimal" min="0" step="0.1"
                   placeholder={k === "height" ? (s.raw.unit === "in" ? "e.g. 63 (5'3\")" : "e.g. 160") : "0"}
@@ -197,7 +197,7 @@ export default function Wizard() {
         <>
           <div className="card" aria-live="polite">
             <div className="label">Your free result</div>
-            <h2 className="deco" style={{ fontSize: 21 }}>{BODY_SHORT[bodyKey]} Silhouette, {GLOW[skin.undertone]}</h2>
+            <h2 style={{ fontSize: 20 }}>{BODY_SHORT[bodyKey]} Silhouette, {GLOW[skin.undertone]}</h2>
             <div className="grid2">
               <div className="rose">
                 <div className="label">Your silhouette</div>
