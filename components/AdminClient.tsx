@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { formatPKR } from "@/lib/profile";
 import FeedbackAdmin from "./FeedbackAdmin";
+import PilotAdmin from "./PilotAdmin";
 
 interface Row {
   id: string; createdAt: string; name: string; email: string; phone: string; amount: number;
@@ -9,6 +10,7 @@ interface Row {
   payerName: string | null; submittedAt: string | null; paidAt: string | null; note: string | null; reportLink: string | null;
 }
 const TABS = [
+  { k: "pilot", t: "Pilot numbers" },
   { k: "submitted", t: "To verify" },
   { k: "paid", t: "Paid" },
   { k: "awaiting_payment", t: "Not paid yet" },
@@ -20,7 +22,7 @@ const TABS = [
 export default function AdminClient() {
   const [pw, setPw] = useState("");
   const [authed, setAuthed] = useState(false);
-  const [tab, setTab] = useState("submitted");
+  const [tab, setTab] = useState("pilot");
   const [rows, setRows] = useState<Row[]>([]);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -28,14 +30,14 @@ export default function AdminClient() {
   useEffect(() => { const p = sessionStorage.getItem("bp-admin"); if (p) setPw(p); }, []);
 
   const load = useCallback(async (p = pw, t = tab) => {
-    const r = await fetch(`/api/admin/orders${t ? `?status=${t}` : ""}`, { headers: { "x-admin-password": p }, cache: "no-store" });
+    const r = await fetch(`/api/admin/orders${t && t !== "pilot" && t !== "feedback" ? `?status=${t}` : ""}`, { headers: { "x-admin-password": p }, cache: "no-store" });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { if (r.status === 401) setAuthed(false); setMsg(j.error || "Error"); return; }
     setAuthed(true); setRows(j.orders);
     sessionStorage.setItem("bp-admin", p);
   }, [pw, tab]);
 
-  useEffect(() => { if (authed && tab !== "feedback") load(pw, tab); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (authed && tab !== "feedback" && tab !== "pilot") load(pw, tab); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function act(id: string, action: "approve" | "reject" | "delete") {
     let note: string | undefined;
@@ -77,9 +79,9 @@ export default function AdminClient() {
   const total = rows.filter((r) => r.status === "paid").reduce((a, r) => a + r.amount, 0);
   return (
     <div className="wrap" style={{ maxWidth: 1100 }}>
-      <div className="between"><h1 style={{ fontSize: 24 }}>{tab === "feedback" ? "Feedback" : "Orders"}</h1>{tab !== "feedback" && <button className="btn" onClick={() => load()}>Refresh</button>}</div>
+      <div className="between"><h1 style={{ fontSize: 24 }}>{tab === "feedback" ? "Feedback" : tab === "pilot" ? "Pilot numbers" : "Orders"}</h1>{tab !== "feedback" && tab !== "pilot" && <button className="btn" onClick={() => load()}>Refresh</button>}</div>
       <div className="row">{TABS.map((t) => <button key={t.k} className="chip" aria-pressed={tab === t.k} onClick={() => { setTab(t.k); setMsg(""); }}>{t.t}</button>)}</div>
-      {tab === "feedback" ? <FeedbackAdmin pw={pw} onAuthFail={logout} /> : <>
+      {tab === "pilot" ? <PilotAdmin pw={pw} /> : tab === "feedback" ? <FeedbackAdmin pw={pw} onAuthFail={logout} /> : <>
       {msg && <div className="okbox">{msg}</div>}
       {tab === "paid" && <div className="muted">Revenue in this list: <b>{formatPKR(total)}</b> from {rows.length} orders</div>}
       <div className="card" style={{ overflowX: "auto" }}>

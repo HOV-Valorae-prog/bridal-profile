@@ -125,3 +125,23 @@ export async function deleteOrder(id: string): Promise<void> {
   delete all[id];
   await writeFile(all);
 }
+
+/** Light rows for pilot statistics (no report bodies). */
+export interface OrderSummary { createdAt: string; status: OrderStatus; email: string; events: string[]; bodyKey: string; undertone: string }
+export async function listOrderSummaries(): Promise<OrderSummary[]> {
+  assertStorage();
+  if (sql) {
+    await ensureTable();
+    const rows = await sql`SELECT created_at, status, email, data->'profile'->'events' AS events,
+      data->'profile'->>'bodyKey' AS body, data->'profile'->'skin'->>'undertone' AS tone
+      FROM orders ORDER BY created_at DESC LIMIT 20000`;
+    return rows.map((r) => ({
+      createdAt: new Date(r.created_at as string).toISOString(), status: r.status as OrderStatus, email: String(r.email ?? ""),
+      events: Array.isArray(r.events) ? (r.events as string[]) : [], bodyKey: String(r.body ?? ""), undertone: String(r.tone ?? ""),
+    }));
+  }
+  return Object.values(await readFile()).map((o) => ({
+    createdAt: o.createdAt, status: o.status, email: o.email, events: o.profile?.events ?? [],
+    bodyKey: o.profile?.bodyKey ?? "", undertone: o.profile?.skin?.undertone ?? "",
+  }));
+}
